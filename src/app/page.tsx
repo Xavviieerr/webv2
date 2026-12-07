@@ -1,5 +1,5 @@
-import { redirect } from "next/navigation";
+import { WelcomeLanding } from "@/features/landing";
 
 export default function RootPage() {
-	redirect("/home");
+  return <WelcomeLanding />;
 }

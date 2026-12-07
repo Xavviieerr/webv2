@@ -32,13 +32,6 @@ export function middleware(request: NextRequest) {
   const isLoggedIn =
     request.cookies.get("guono_logged_in")?.value === "1";
 
-  // Root redirect
-  if (pathname === "/" || rawPathname === "/") {
-    const url = request.nextUrl.clone();
-    url.pathname = isLoggedIn ? REDIRECTS.authenticated : REDIRECTS.unauthenticated;
-    return NextResponse.redirect(url);
-  }
-
   // Protected routes: redirect to home if not logged in
   if (isProtectedPath(pathname) && !isLoggedIn) {
     const url = request.nextUrl.clone();

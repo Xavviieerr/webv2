@@ -9,7 +9,6 @@ export const useInitTranslation = () => {
   const dispatch = useAppDispatch();
 
   useEffect(() => {
-    console.log("Running this shit");
     const lang = languageStore.getLang();
     if (typeof i18n.changeLanguage === "function") {
       i18n.changeLanguage(lang);

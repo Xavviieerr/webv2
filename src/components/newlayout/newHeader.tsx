@@ -131,7 +131,7 @@ export default function NewHeader() {
                     href="/signup"
                     className="inline-flex h-10 items-center justify-center rounded-lg bg-primary px-5 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-2 focus-visible:ring-offset-2"
                   >
-                    {t("tryForFree")}
+                    {t("getStarted")}
                   </Link>
                 </>
               )}
@@ -230,7 +230,7 @@ export default function NewHeader() {
                   onClick={() => setMobileOpen(false)}
                   className="text-center py-3 rounded-lg bg-primary text-primary-foreground font-medium"
                 >
-                  {t("tryForFree")}
+                  {t("getStarted")}
                 </Link>
               </>
             )}
