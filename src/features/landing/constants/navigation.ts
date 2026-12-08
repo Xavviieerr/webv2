@@ -18,6 +18,7 @@ export const WELCOME_FOOTER_LINKS: WelcomeFooterLink[] = [
 
 export const WELCOME_ABOUT_HREF = "/about";
 export const WELCOME_CLASSES_HREF = "/classes";
+export const WELCOME_CONTRIBUTE_HREF = "/guonopedia/contribute/apply";
 export const WELCOME_DONATE_HREF = "/donate";
 export const WELCOME_SIGN_UP_HREF = "/signup";
 

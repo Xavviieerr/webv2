@@ -34,7 +34,6 @@ export default function NewHeader() {
 
   const navItems = [
     { label: t("home"), href: "/home" },
-    { label: t("howItWorks"), href: "/#how-it-works" },
     { label: t("about"), href: "/about" },
     { label: t("donate"), href: "/donate" },
     // { label: "Careers", href: "/careers" },

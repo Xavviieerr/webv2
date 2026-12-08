@@ -7,7 +7,10 @@ import { useTranslation } from "react-i18next";
 import { cn } from "@/lib/utils";
 import { WELCOME_PALETTE } from "../constants/landing-palette";
 import type { WelcomeTheme } from "../constants/landing-theme";
-import { WELCOME_CLASSES_HREF } from "../constants/navigation";
+import {
+  WELCOME_CLASSES_HREF,
+  WELCOME_CONTRIBUTE_HREF,
+} from "../constants/navigation";
 import { WelcomePhone } from "./welcome-phone";
 import { WelcomeTypewriter } from "./welcome-typewriter";
 
@@ -50,7 +53,7 @@ export function WelcomeHero({ theme }: WelcomeHeroProps) {
         </span>
       </div>
 
-      <div className="mt-10 flex w-full justify-center">
+      <div className="mt-10 flex w-full flex-col items-center justify-center gap-3 sm:flex-row">
         <Link
           href={WELCOME_CLASSES_HREF}
           className={cn(
@@ -60,6 +63,16 @@ export function WelcomeHero({ theme }: WelcomeHeroProps) {
           )}
         >
           {t("welcomeClasses")}
+        </Link>
+        <Link
+          href={WELCOME_CONTRIBUTE_HREF}
+          className={cn(
+            BUTTON_BASE,
+            "w-full sm:w-auto",
+            palette.secondaryButton,
+          )}
+        >
+          {t("utilityContributorCta")}
         </Link>
       </div>
 

@@ -14,6 +14,7 @@ import "@/features/dashboard/support/api/supportEndpoints";
 import "@/features/dashboard/community/api/communityEndpoints";
 import "@/features/dashboard/places/api/placeEndpoints";
 import "@/features/guonopedia/folktales/api/folktaleReaderEndpoints";
+import "@/features/guonopedia/customs/api/customReaderEndpoints";
 
 export {
   useLoginMutation,
