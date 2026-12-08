@@ -1,7 +1,7 @@
 import type {
 	CreateFolktalePayload,
 	FolktaleType,
-} from "../types/folktales";
+} from "@/features/guonopedia/folktales/types";
 import { cleanText, type CharacterDraft, type FolktaleFormState, type GlossaryDraft } from "./types";
 
 export function buildCharacterPayload(character: CharacterDraft, order: number) {

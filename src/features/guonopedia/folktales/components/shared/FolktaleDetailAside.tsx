@@ -11,8 +11,8 @@ import {
 	IconUser,
 	IconUsers,
 } from "@tabler/icons-react";
-import { getCharacterRoleLabelKey } from "../constants/folktales";
-import type { FolktaleDetail } from "../types/folktales";
+import { getCharacterRoleLabelKey } from "../../constants";
+import type { FolktaleDetail } from "../../types";
 import { FolktaleInfoPanel, FolktaleInfoRow } from "./FolktaleInfoPanel";
 
 export function FolktaleDetailAside({ folktale }: { folktale: FolktaleDetail }) {

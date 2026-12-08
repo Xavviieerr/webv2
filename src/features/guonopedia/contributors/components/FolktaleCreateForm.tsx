@@ -7,7 +7,7 @@ import { useCreateFolktaleMutation } from "../api/folktaleEndpoints";
 import { buildFolktalePayload } from "../folktaleForm/payload";
 import { REVIEW_STEP } from "../folktaleForm/types";
 import { useFolktaleDraft } from "../folktaleForm/useFolktaleDraft";
-import type { CreateFolktaleResponse } from "../types/folktales";
+import type { CreateFolktaleResponse } from "@/features/guonopedia/folktales/types";
 import { FolktaleAccessGate } from "./FolktaleAccessGate";
 import { FolktaleFormShell } from "./folktaleForm/FolktaleFormShell";
 

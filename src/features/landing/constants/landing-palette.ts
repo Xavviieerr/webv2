@@ -10,9 +10,9 @@ import type { WelcomeTheme } from "./landing-theme";
 export interface WelcomePalette {
   /** Full-page background. */
   page: string;
-  /** Primary foreground colour, inherited by most text. */
+  /** Primary foreground colour, inherited by most text and the wordmark. */
   text: string;
-  /** Secondary copy: greetings, copyright, taglines. */
+  /** Secondary copy: copyright, legal links. */
   muted: string;
   /** Hairline dividers and menu borders. */
   hairline: string;
@@ -31,28 +31,28 @@ export interface WelcomePalette {
 export const WELCOME_PALETTE: Record<WelcomeTheme, WelcomePalette> = {
   light: {
     page: "bg-[#FBEDCA]",
-    text: "text-[#05353A]",
-    muted: "text-[#05353A]/65",
-    hairline: "border-[#05353A]/15",
+    text: "text-[#212529]",
+    muted: "text-[#212529]/65",
+    hairline: "border-[#212529]/15",
     navigationButton:
-      "bg-[#05353A] text-[#FBEDCA] hover:bg-[#02474F] focus-visible:ring-[#05353A]/35",
+      "bg-[#212529] text-[#FBEDCA] hover:bg-[#111315] focus-visible:ring-[#212529]/35",
     accentButton:
-      "border border-transparent bg-[#05353A] text-[#FBEDCA] hover:bg-[#02474F] focus-visible:ring-[#05353A]/35",
-    logo: "/guono-logo.svg",
-    phoneShadow: "drop-shadow-[0_28px_60px_rgba(5,53,58,0.22)]",
-    focusRing: "focus-visible:ring-[#05353A]/40",
+      "border border-transparent bg-[#212529] text-[#FBEDCA] hover:bg-[#111315] focus-visible:ring-[#212529]/35",
+    logo: "/guono-logo-ink.svg",
+    phoneShadow: "drop-shadow-[0_28px_60px_rgba(33,37,41,0.25)]",
+    focusRing: "focus-visible:ring-[#212529]/40",
   },
   dark: {
-    page: "bg-[#05353A]",
+    page: "bg-[#212529]",
     text: "text-[#FBEDCA]",
     muted: "text-[#FBEDCA]/60",
-    hairline: "border-[#FBEDCA]/20",
+    hairline: "border-[#FBEDCA]/15",
     navigationButton:
-      "border border-[#FBEDCA]/25 bg-[#022A2F] text-[#FBEDCA] hover:bg-[#03373D] focus-visible:ring-[#FBEDCA]/50",
+      "border border-[#FBEDCA]/20 bg-[#121517] text-[#FBEDCA] hover:bg-[#0B0D0E] focus-visible:ring-[#FBEDCA]/50",
     accentButton:
-      "border border-transparent bg-[#FBEDCA] text-[#05353A] hover:bg-white focus-visible:ring-[#FBEDCA]/50",
+      "border border-transparent bg-[#FBEDCA] text-[#212529] hover:bg-[#FFF4DB] focus-visible:ring-[#FBEDCA]/50",
     logo: "/guono-logo-cream.svg",
-    phoneShadow: "drop-shadow-[0_32px_70px_rgba(0,0,0,0.45)]",
+    phoneShadow: "drop-shadow-[0_32px_70px_rgba(0,0,0,0.55)]",
     focusRing: "focus-visible:ring-[#FBEDCA]/50",
   },
 };

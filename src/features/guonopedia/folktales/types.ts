@@ -90,7 +90,12 @@ export interface FolktaleGlossaryEntry {
 	order: number;
 }
 
-export interface FolktaleDetail extends FolktaleListItem {
+export interface FolktaleDetail extends Omit<FolktaleListItem, "status"> {
+	/**
+	 * Present on contributor/admin detail responses. The public reader endpoint
+	 * omits workflow fields, so readers must not require this value.
+	 */
+	status?: FolktaleStatus | string;
 	localTitle?: string | null;
 	body: string;
 	moral?: string | null;
@@ -162,4 +167,11 @@ export interface CreateFolktalePayload {
 export interface CreateFolktaleResponse {
 	data: FolktaleDetail;
 	message?: string;
+}
+
+/** Normalised query used by the public folktale reader. */
+export interface FolktaleQuery {
+	type: string;
+	search: string;
+	page: number;
 }

@@ -20,17 +20,17 @@ const TONES: Record<
 > = {
   light: {
     trigger:
-      "text-[#05353A] hover:bg-[#05353A]/10 focus-visible:ring-[#05353A]/35",
-    menu: "border-[#05353A]/15 bg-white text-[#05353A] shadow-xl",
-    option: "hover:bg-[#05353A]/8",
-    selected: "bg-[#05353A]/8",
+      "text-[#212529] hover:bg-[#212529]/10 focus-visible:ring-[#212529]/35",
+    menu: "border-[#212529]/15 bg-white text-[#212529] shadow-xl",
+    option: "hover:bg-[#212529]/8",
+    selected: "bg-[#212529]/8",
   },
   dark: {
     trigger:
       "text-[#FBEDCA] hover:bg-[#FBEDCA]/10 focus-visible:ring-[#FBEDCA]/50",
-    menu: "border-[#FBEDCA]/20 bg-[#05353A] text-[#FBEDCA] shadow-xl",
-    option: "hover:bg-[#FBEDCA]/12",
-    selected: "bg-[#FBEDCA]/12",
+    menu: "border-[#FBEDCA]/20 bg-[#2C3034] text-[#FBEDCA] shadow-xl",
+    option: "hover:bg-[#FBEDCA]/10",
+    selected: "bg-[#FBEDCA]/10",
   },
 };
 

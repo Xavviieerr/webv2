@@ -8,9 +8,9 @@ import {
 	IconMapPin,
 	IconPlayerPlay,
 } from "@tabler/icons-react";
-import { getFolktaleTypeLabelKey } from "../constants/folktales";
-import { formatFolktaleDate } from "../utils/formatFolktaleDate";
-import type { FolktaleDetail } from "../types/folktales";
+import { getFolktaleTypeLabelKey } from "@/features/guonopedia/folktales/constants";
+import { formatFolktaleDate } from "@/features/guonopedia/folktales/utils";
+import type { FolktaleDetail } from "@/features/guonopedia/folktales/types";
 import { FolktaleStatusBadge } from "./FolktaleStatusBadge";
 
 export function FolktaleDetailHeader({ folktale }: { folktale: FolktaleDetail }) {

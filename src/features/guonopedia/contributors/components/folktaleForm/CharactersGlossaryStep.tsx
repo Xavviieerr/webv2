@@ -2,7 +2,7 @@
 
 import { useTranslation } from "react-i18next";
 import { IconPlus, IconTrash } from "@tabler/icons-react";
-import { CHARACTER_ROLE_OPTIONS } from "../../constants/folktales";
+import { CHARACTER_ROLE_OPTIONS } from "@/features/guonopedia/folktales/constants";
 import type { FolktaleDraftController } from "../../folktaleForm/useFolktaleDraft";
 import { GlossaryTermPicker } from "../GlossaryTermPicker";
 import { Field, FolktaleSelect, inputClassName } from "./fields";

@@ -68,7 +68,8 @@ export const guonopediaCategories: GuonopediaCategory[] = [
 		descriptionKey: "folktalesDescription",
 		icon: IconBook2,
 		iconBg: "#2E7D32",
-		isReady: false,
+		href: "/dashboard/folktales",
+		isReady: true,
 	},
 	{
 		titleKey: "proverbsAndIdioms",

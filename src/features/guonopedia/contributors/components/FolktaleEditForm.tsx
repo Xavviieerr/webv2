@@ -13,7 +13,7 @@ import {
 } from "../folktaleForm/types";
 import { useFolktaleDraft } from "../folktaleForm/useFolktaleDraft";
 import { useFolktaleEditor } from "../folktaleForm/useFolktaleEditor";
-import type { FolktaleDetail } from "../types/folktales";
+import type { FolktaleDetail } from "@/features/guonopedia/folktales/types";
 import { FolktaleAccessGate } from "./FolktaleAccessGate";
 import { FolktaleFormShell } from "./folktaleForm/FolktaleFormShell";
 

@@ -1,4 +1,4 @@
-import type { FolktaleDetail } from "../types/folktales";
+import type { FolktaleDetail } from "@/features/guonopedia/folktales/types";
 
 export interface CharacterDraft {
 	/** Present only for characters that already exist on the server. */

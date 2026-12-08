@@ -1017,5 +1017,14 @@
 	"welcomeAbout": "About Guọnọ",
 	"welcomeDonate": "Donate",
 	"welcomeGetStarted": "Get Started",
-	"welcomeClasses": "Personal Classes"
+	"welcomeClasses": "Personal Classes",
+	"searchFolktalesPlaceholder": "Search folktales by title or summary...",
+	"backToFolktales": "Back to folktales",
+	"readFolktale": "Read folktale",
+	"folktalesCount": "{{count}} folktales",
+	"noFolktalesPediaDescription": "Try another type or search term.",
+	"folktaleUnavailableDescription": "This folktale may have been removed or is not yet published.",
+	"loadPublishedFolktalesFailed": "We couldn't load folktales.",
+	"publishedOnDate": "Published {{date}}",
+	"noFolktalesFoundFor": "No folktales found for “{{term}}”"
 }

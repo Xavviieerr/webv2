@@ -1017,5 +1017,14 @@
 	"welcomeAbout": "Kpa Guọnọ",
 	"welcomeDonate": "Ghwoɓo Ruo",
 	"welcomeGetStarted": "Toro",
-	"welcomeClasses": "Ẹvwe r’ẹkọ nẹ ẹnẹ kan"
+	"welcomeClasses": "Ẹvwe r’ẹkọ nẹ ẹnẹ kan",
+	"searchFolktalesPlaceholder": "Guọnọ esia nọ ẹkpọ ọyẹn kpo ẹkpavwẹ rẹ...",
+	"backToFolktales": "Hirhe rọ esia",
+	"readFolktale": "Se esia",
+	"folktalesCount": "{{count}} esia",
+	"noFolktalesPediaDescription": "Kọ rọ ẹkpẹ ọvo kpo ẹkpavwẹ ọvo.",
+	"folktaleUnavailableDescription": "Esia na ghọ rhẹ ẹdjávwọ, kpo ẹjo nọ wọ se.",
+	"loadPublishedFolktalesFailed": "Ẹjo, emẹ rhẹ guọnọ esia na.",
+	"publishedOnDate": "Wọ se na {{date}}",
+	"noFolktalesFoundFor": "Ẹjo esia nọ wọ guọnọ fún “{{term}}”"
 }

@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { FOLKTALE_TYPES } from "../types/folktales";
+import { FOLKTALE_TYPES } from "@/features/guonopedia/folktales/types";
 
 export const folktaleStoryDraftSchema = z.object({
 	title: z.string().trim().min(1, "requiredField"),

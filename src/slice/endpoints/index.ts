@@ -13,6 +13,7 @@ import "@/features/dashboard/notifications/api/notificationEndpoints";
 import "@/features/dashboard/support/api/supportEndpoints";
 import "@/features/dashboard/community/api/communityEndpoints";
 import "@/features/dashboard/places/api/placeEndpoints";
+import "@/features/guonopedia/folktales/api/folktaleReaderEndpoints";
 
 export {
   useLoginMutation,

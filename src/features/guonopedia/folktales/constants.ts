@@ -1,6 +1,10 @@
-import type { FolktaleStatus, FolktaleType } from "../types/folktales";
+import type { FolktaleStatus, FolktaleType } from "./types";
+
+export const ROUTE_FOLKTALES = "/dashboard/folktales" as const;
 
 export const FOLKTALE_PAGE_SIZE = 9;
+
+export const ALL_FOLKTALE_TYPES = "all";
 
 interface LabelOption<T extends string> {
 	value: T;

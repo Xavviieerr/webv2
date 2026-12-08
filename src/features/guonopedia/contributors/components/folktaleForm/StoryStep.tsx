@@ -3,7 +3,7 @@
 import { useTranslation } from "react-i18next";
 import { IconTrash } from "@tabler/icons-react";
 import { cn } from "@/lib/utils";
-import { FOLKTALE_TYPE_OPTIONS } from "../../constants/folktales";
+import { FOLKTALE_TYPE_OPTIONS } from "@/features/guonopedia/folktales/constants";
 import type { FolktaleDraftController } from "../../folktaleForm/useFolktaleDraft";
 import { Field, FolktaleSelect, inputClassName } from "./fields";
 

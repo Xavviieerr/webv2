@@ -8,9 +8,9 @@ import {
 	IconBook2,
 	IconClock,
 } from "@tabler/icons-react";
-import { getFolktaleTypeLabelKey } from "../constants/folktales";
-import { formatFolktaleDate } from "../utils/formatFolktaleDate";
-import type { FolktaleListItem } from "../types/folktales";
+import { getFolktaleTypeLabelKey } from "@/features/guonopedia/folktales/constants";
+import { formatFolktaleDate } from "@/features/guonopedia/folktales/utils";
+import type { FolktaleListItem } from "@/features/guonopedia/folktales/types";
 import { FolktaleStatusBadge } from "./FolktaleStatusBadge";
 
 interface FolktaleCardProps {

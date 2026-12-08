@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 import {
 	getCharacterRoleLabelKey,
 	getFolktaleTypeLabelKey,
-} from "../../constants/folktales";
+} from "@/features/guonopedia/folktales/constants";
 import type {
 	FolktaleFormState,
 	FolktaleStep,

@@ -18,7 +18,7 @@ import {
 	useSubmitFolktaleMutation,
 	useWithdrawFolktaleMutation,
 } from "../api/folktaleEndpoints";
-import type { FolktaleDetail } from "../types/folktales";
+import type { FolktaleDetail } from "@/features/guonopedia/folktales/types";
 
 const LIST_HREF = "/guonopedia/contribute/folktales";
 

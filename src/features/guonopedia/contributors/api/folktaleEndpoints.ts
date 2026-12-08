@@ -7,8 +7,8 @@ import type {
 	FolktaleListData,
 	FolktaleListParams,
 	FolktaleListResponse,
-} from "../types/folktales";
-import { FOLKTALE_PAGE_SIZE } from "../constants/folktales";
+} from "@/features/guonopedia/folktales/types";
+import { FOLKTALE_PAGE_SIZE } from "@/features/guonopedia/folktales/constants";
 
 const EMPTY_LIST: FolktaleListData = {
 	items: [],

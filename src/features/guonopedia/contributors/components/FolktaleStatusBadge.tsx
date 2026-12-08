@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 import {
 	getFolktaleStatusLabelKey,
 	getFolktaleStatusTone,
-} from "../constants/folktales";
+} from "@/features/guonopedia/folktales/constants";
 
 interface FolktaleStatusBadgeProps {
 	status?: string;

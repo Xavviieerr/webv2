@@ -7,12 +7,12 @@ import { cn } from "@/lib/utils";
 import { APP_STORE_URL, GOOGLE_PLAY_URL } from "../constants/navigation";
 
 const BADGE_CLASSES =
-  "inline-flex items-center gap-2 rounded-lg bg-black/85 py-1.5 pl-2 pr-3 text-white ring-1 ring-white/15 transition-opacity hover:opacity-85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70";
+  "inline-flex items-center gap-2 rounded-lg bg-black/85 py-1.5 pl-2 pr-3 text-white ring-1 ring-white/25 transition-opacity hover:opacity-85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70";
 
 /**
- * App Store / Google Play pills shown beneath the phone mockup. Both links
- * live in `constants/navigation.ts` so the landing page and any future surface
- * share the same listings.
+ * App Store / Google Play pills shown beneath the phone mockup. The URLs come
+ * from the app-wide `@/constants/store-links` module, so these badges point at
+ * exactly the same listings as the `/home` page.
  */
 export function WelcomeStoreBadges({ className }: { className?: string }) {
   const { t } = useTranslation("common");
@@ -22,7 +22,7 @@ export function WelcomeStoreBadges({ className }: { className?: string }) {
       <a
         href={APP_STORE_URL}
         target="_blank"
-        rel="noreferrer"
+        rel="noopener noreferrer"
         aria-label="Download on the App Store"
         className={BADGE_CLASSES}
       >
@@ -42,7 +42,7 @@ export function WelcomeStoreBadges({ className }: { className?: string }) {
       <a
         href={GOOGLE_PLAY_URL}
         target="_blank"
-        rel="noreferrer"
+        rel="noopener noreferrer"
         aria-label="Get it on Google Play"
         className={BADGE_CLASSES}
       >

@@ -9,12 +9,12 @@ import {
 	IconLoader2,
 } from "@tabler/icons-react";
 import { useGetMyFolktaleQuery } from "../api/folktaleEndpoints";
-import type { FolktaleDetail } from "../types/folktales";
+import type { FolktaleDetail } from "@/features/guonopedia/folktales/types";
 import { FolktaleAccessGate } from "./FolktaleAccessGate";
-import { FolktaleDetailAside } from "./FolktaleDetailAside";
+import { FolktaleDetailAside } from "@/features/guonopedia/folktales/components/shared/FolktaleDetailAside";
 import { FolktaleDetailHeader } from "./FolktaleDetailHeader";
 import { FolktaleOwnerActions } from "./FolktaleOwnerActions";
-import { FolktaleSceneRenderer } from "./FolktaleSceneRenderer";
+import { FolktaleSceneRenderer } from "@/features/guonopedia/folktales/components/shared/FolktaleSceneRenderer";
 
 const LIST_HREF = "/guonopedia/contribute/folktales";
 

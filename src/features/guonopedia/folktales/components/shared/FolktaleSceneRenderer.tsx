@@ -2,7 +2,7 @@
 
 import { useTranslation } from "react-i18next";
 import { IconPhoto } from "@tabler/icons-react";
-import type { FolktaleIllustration } from "../types/folktales";
+import type { FolktaleIllustration } from "../../types";
 
 interface FolktaleSceneRendererProps {
 	body: string;

@@ -16,7 +16,7 @@ import {
 	FOLKTALE_PAGE_SIZE,
 	FOLKTALE_STATUS_OPTIONS,
 	FOLKTALE_TYPE_OPTIONS,
-} from "../constants/folktales";
+} from "@/features/guonopedia/folktales/constants";
 import { FolktaleCard } from "./FolktaleCard";
 import { FolktaleAccessGate } from "./FolktaleAccessGate";
 import { FolktaleSelect } from "./folktaleForm/fields";

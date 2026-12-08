@@ -1,6 +1,7 @@
 "use client";
 
 import { useInitTranslation } from "@/hooks";
+import { APP_STORE_URL, GOOGLE_PLAY_URL } from "@/constants/store-links";
 import Image from "next/image";
 import Link from "next/link";
 import { useTranslation } from "react-i18next";
@@ -96,7 +97,7 @@ export function JoinTheUrhoboWorld() {
             </p>
             <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3">
               <a
-                href="https://apps.apple.com/ng/app/6744582441"
+                href={APP_STORE_URL}
                 className="inline-flex items-center gap-2 sm:gap-3 h-11 sm:h-12 pl-3 sm:pl-4 pr-4 sm:pr-5 rounded-[10px] bg-black text-white border border-white/20 hover:opacity-90 transition-opacity shadow-sm"
                 aria-label="Download on the App Store"
               >
@@ -117,7 +118,7 @@ export function JoinTheUrhoboWorld() {
                 </span>
               </a>
               <a
-                href="https://play.google.com/store/apps/details?id=com.guono.mobile"
+                href={GOOGLE_PLAY_URL}
                 className="inline-flex items-center gap-2 sm:gap-3 h-11 sm:h-12 pl-3 sm:pl-4 pr-4 sm:pr-5 rounded-[10px] bg-black text-white border border-white/20 hover:opacity-90 transition-opacity shadow-sm"
                 aria-label="GET IT ON Google Play"
               >
