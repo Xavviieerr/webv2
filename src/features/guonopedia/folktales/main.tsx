@@ -6,6 +6,7 @@ import { useTranslation } from "react-i18next";
 import { ALL_FOLKTALE_TYPES, ROUTE_FOLKTALES } from "./constants";
 import type { FolktaleQuery } from "./types";
 import { useFolktaleListQuery } from "./hooks";
+import { ScopeContributeButton } from "@/features/guonopedia/contributors/components/ScopeContributeButton";
 import {
 	FolktaleCard,
 	FolktaleEmptyState,
@@ -54,19 +55,20 @@ export default function FolktalesContent({ query }: { query: FolktaleQuery }) {
 		<div className="flex w-full flex-col items-center px-4 py-2 md:px-10 lg:px-20">
 			<div className="mt-8 flex w-full max-w-2xl flex-col items-center">
 				<FolktalesHeader />
+				{total > 0 && (
+					<p className="mb-2 text-sm text-gray-500">
+						{t("folktalesCount", { count: total })}
+					</p>
+				)}
 				<FolktaleSearchBar
 					initialSearch={query.search}
 					activeType={query.type}
 				/>
 			</div>
 
-			<div className="my-4 flex w-full items-center justify-between gap-3 lg:my-10">
+			<div className="my-4 flex w-full flex-wrap items-center justify-between gap-3 lg:my-10">
 				<FolktaleTypeFilter activeType={query.type} />
-				{total > 0 && (
-					<p className="hidden shrink-0 whitespace-nowrap text-sm text-[#0D4D4D]/60 sm:block">
-						{t("folktalesCount", { count: total })}
-					</p>
-				)}
+				<ScopeContributeButton scope="folktales" className="ml-auto" />
 			</div>
 
 			{showInitialLoading ? (

@@ -62,7 +62,7 @@ export const guonopediaCategories: GuonopediaCategory[] = [
     icon: IconPalette,
     iconBg: "#E85D75",
     href: "/dashboard/customs",
-    isReady: false,
+    isReady: true,
   },
   {
     titleKey: "folktales",

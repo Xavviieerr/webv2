@@ -6,6 +6,7 @@ import { useTranslation } from "react-i18next";
 import { ALL_CUSTOM_CATEGORIES, ROUTE_CUSTOMS } from "./constants";
 import type { CustomQuery } from "./types";
 import { useCustomListQuery } from "./hooks";
+import { ScopeContributeButton } from "@/features/guonopedia/contributors/components/ScopeContributeButton";
 import {
 	CustomCard,
 	CustomCategoryFilter,
@@ -52,19 +53,20 @@ export default function CustomsContent({ query }: { query: CustomQuery }) {
 		<div className="flex w-full flex-col items-center px-4 py-2 md:px-10 lg:px-20">
 			<div className="mt-8 flex w-full max-w-2xl flex-col items-center">
 				<CustomsHeader />
+				{total > 0 && (
+					<p className="mb-2 text-sm text-gray-500">
+						{t("customsCount", { count: total })}
+					</p>
+				)}
 				<CustomSearchBar
 					initialSearch={query.search}
 					activeCategory={query.category}
 				/>
 			</div>
 
-			<div className="my-4 flex w-full items-center justify-between gap-3 lg:my-10">
+			<div className="my-4 flex w-full flex-wrap items-center justify-between gap-3 lg:my-10">
 				<CustomCategoryFilter activeCategory={query.category} />
-				{total > 0 && (
-					<p className="hidden shrink-0 whitespace-nowrap text-sm text-[#0D4D4D]/60 sm:block">
-						{t("customsCount", { count: total })}
-					</p>
-				)}
+				<ScopeContributeButton scope="customs" className="ml-auto" />
 			</div>
 
 			{showInitialLoading ? (

@@ -187,12 +187,15 @@ function ScopeStatePanel({
 	}
 
 	const contributionAvailable = isScopeContributionAvailable(definition);
+	const workspaceHref = contributionAvailable
+		? definition.workspaceHref
+		: undefined;
 
 	return (
 		<div className="flex flex-col gap-4">
-			{contributionAvailable && definition.workspaceHref && (
+			{workspaceHref && (
 				<Link
-					href={definition.workspaceHref}
+					href={workspaceHref}
 					className="inline-flex w-fit items-center gap-2 rounded-full bg-[#0D4D4D] px-5 py-2.5 text-sm font-semibold text-white transition-opacity hover:opacity-90"
 				>
 					{t("openWorkspace")}
@@ -211,7 +214,7 @@ function ScopeStatePanel({
 				/>
 			</div>
 
-			{!contributionAvailable && (
+			{!workspaceHref && (
 				<div className="rounded-2xl border border-amber-200 bg-amber-50 p-5">
 					<h3 className="text-sm font-semibold text-amber-900">
 						{t("scopeComingSoonTitle")}

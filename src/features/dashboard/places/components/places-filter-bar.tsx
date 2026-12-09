@@ -10,6 +10,7 @@ import {
 import { usePlaceFiltersStore } from "../store/placeFiltersStore";
 import { PLACE_SORT_OPTIONS, PLACE_TYPES } from "../constants";
 import type { PlaceSortOption } from "../types";
+import { ScopeContributeButton } from "@/features/guonopedia/contributors/components/ScopeContributeButton";
 
 interface PlacesFilterBarProps {
 	onSuggestPlace: () => void;
@@ -139,11 +140,13 @@ export function PlacesFilterBar({ onSuggestPlace }: PlacesFilterBarProps) {
 			<button
 				type="button"
 				onClick={onSuggestPlace}
-				className="inline-flex items-center gap-1.5 h-10 px-4 rounded-lg bg-[#02474F] text-sm font-medium text-white hover:bg-[#0E808D]/90 transition-colors cursor-pointer"
+				className="inline-flex items-center gap-1.5 h-10 px-4 rounded-lg border border-[#0E808D]/30 bg-[#0E808D]/5 text-[#0E808D] text-sm font-medium hover:bg-[#0E808D]/10 transition-colors cursor-pointer"
 			>
 				<IconPlus className="w-4 h-4" />
 				<span className="hidden sm:inline">Suggest Place</span>
 			</button>
+
+			<ScopeContributeButton scope="place" className="h-10 px-4 py-0" />
 		</div>
 	);
 }

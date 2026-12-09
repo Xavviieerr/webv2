@@ -1,7 +1,10 @@
 "use client";
 
 import { useState, useCallback } from "react";
-import { useGetPlacesQuery } from "../api/placeEndpoints";
+import {
+	useGetPlacesQuery,
+	usePlaceCountTotalQuery,
+} from "../api/placeEndpoints";
 import { usePlaceFiltersStore } from "../store/placeFiltersStore";
 import { PlacesHeader } from "./places-header";
 import { PlaceSearchBar } from "./place-search-bar";
@@ -32,6 +35,10 @@ export function PlacesPage() {
 		sortDir,
 	});
 
+	const { data: placeCountData, isLoading: isCountLoading } =
+		usePlaceCountTotalQuery();
+	const placeCount = placeCountData?.data ?? 0;
+
 	const places = (data?.items ?? []).filter((p) => p.status === "approved");
 	const totalPages = data?.totalPages ?? 0;
 	const hasFilters = !!(search || type || sortBy !== "recent");
@@ -45,6 +52,10 @@ export function PlacesPage() {
 		<div className="min-h-0 lg:h-[calc(100vh-var(--top-banners-height,65px))] items-center flex flex-col w-full py-2 lg:px-20 md:px-10 px-4">
 			<div className="flex flex-col items-center max-w-2xl w-full mt-8">
 				<PlacesHeader />
+				<p className="mb-2 text-sm text-gray-500">
+					Place Count:{" "}
+					{isCountLoading ? "…" : placeCount.toLocaleString()}
+				</p>
 				<PlaceSearchBar />
 			</div>
 

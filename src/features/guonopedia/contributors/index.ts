@@ -3,6 +3,7 @@ export { ContributorDashboardCard } from "./components/ContributorDashboardCard"
 export { ApplicationForm } from "./components/ApplicationForm";
 export { ContributorPolicyPage } from "./components/ContributorPolicyPage";
 export { ScopeContributionView } from "./components/ScopeContributionView";
+export { ScopeContributeButton } from "./components/ScopeContributeButton";
 export { FolktalesWorkspace } from "./components/FolktalesWorkspace";
 export { FolktaleDetailView } from "./components/FolktaleDetail";
 export { FolktaleCreateForm } from "./components/FolktaleCreateForm";

@@ -80,7 +80,8 @@ export const SCOPE_DEFINITIONS: ScopeDefinition[] = [
     descriptionKey: "customAndTraditionDescription",
     icon: IconPalette,
     color: "#E85D75",
-    available: false,
+    available: true,
+    contributionAvailable: true,
   },
   {
     value: "folktales",

@@ -3,6 +3,7 @@
 import { useWordCountTotalQuery } from "@/slice/wordEndpoints";
 import { GenericSearchComponent } from "../genericSearchComponent";
 import { FALLBACK_WORD_COUNT } from "../../constants/dictionary";
+import { ScopeContributeButton } from "@/features/guonopedia/contributors/components/ScopeContributeButton";
 
 interface WelcomeToDictionaryProps {
 	onSearch: (query: string) => void;
@@ -58,23 +59,20 @@ export const WelcomeToDictionary = ({
 					words.
 				</p>
 
-				{/* Word count  and view all words button*/}
-				<div className="flex flex-col lg:flex-row items-center max-w-[450px] text-[20px] gap-4">
-					<p className=" text-gray-600">
-						Word Count: {isLoading ? "…" : wordCount.toLocaleString()}
-					</p>
-					{/* <button
-            type="button"
-            onClick={onViewAllWords}
-            className="text-[#02474F] underline cursor-pointer hover:text-[#013238] transition-colors"
-          >
-            View all words
-          </button> */}
-				</div>
+				{/* Word count */}
+				<p className="mb-2 text-sm text-gray-500">
+					Word Count: {isLoading ? "…" : wordCount.toLocaleString()}
+				</p>
 
-				{/* Search — GenericSearchComponent (suggestions, history, mobile drawer built-in) */}
-				<div className="w-full max-w-2xl min-w-0 mt-5">
-					<GenericSearchComponent onSearchOnly={onSearch} />
+				{/* Search + contribute action */}
+				<div className="mt-5 flex w-full max-w-3xl flex-col items-stretch gap-3 sm:flex-row sm:items-center">
+					<div className="w-full min-w-0 flex-1">
+						<GenericSearchComponent onSearchOnly={onSearch} />
+					</div>
+					<ScopeContributeButton
+						scope="dictionary"
+						className="self-center sm:shrink-0 sm:self-auto"
+					/>
 				</div>
 			</div>
 		</section>

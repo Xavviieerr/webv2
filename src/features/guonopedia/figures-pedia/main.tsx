@@ -4,6 +4,7 @@ import { useState, useEffect, useCallback } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useAppSelector } from "@/types/hooks";
 import { IconUsers, IconLoaderQuarter, IconPlus } from "@tabler/icons-react";
+import { ScopeContributeButton } from "@/features/guonopedia/contributors/components/ScopeContributeButton";
 import Image from "next/image";
 import FigureCard from "./components/figure-card";
 import { FigureSearchBar } from "./components/figure-search-bar";
@@ -86,7 +87,7 @@ const FiguresPediaFeature = ({
 					<FigureSearchBar />
 				</div>
 			</div>
-			<div className="w-full flex justify-end mt-4">
+			<div className="w-full flex flex-wrap items-center justify-end gap-2 mt-4">
 				<button
 					type="button"
 					onClick={() => setShowSuggestModal(true)}
@@ -95,6 +96,8 @@ const FiguresPediaFeature = ({
 					<IconPlus className="w-4 h-4" />
 					Suggest a Figure
 				</button>
+
+				<ScopeContributeButton scope="figure" className="h-10 px-4 py-0" />
 			</div>
 			{isLoading ? (
 				<div className="flex items-center justify-center py-20">

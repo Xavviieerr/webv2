@@ -91,7 +91,7 @@ const NamesPediaContent = ({
           Find Urhobo names, meanings, explanations and more.
         </p>
 
-        <p className="text-sm text-gray-500 mb-4">
+        <p className="text-sm text-gray-500 mb-2">
           Name Count: {isCountLoading ? "…" : nameCount.toLocaleString()}
         </p>
 
