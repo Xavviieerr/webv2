@@ -17,7 +17,7 @@ const CATEGORIES = [
   { id: "cultural_practice", labelKey: "culturalPractice" },
   { id: "lyrics", labelKey: "lyrics" },
   { id: "places", labelKey: "places" },
-  { id: "proverbs_idioms", labelKey: "proverbsAndIdioms" },
+  { id: "proverbs_idioms", labelKey: "expressions" },
   { id: "folk_tales", labelKey: "filterFolktales" },
 ] as const;
 

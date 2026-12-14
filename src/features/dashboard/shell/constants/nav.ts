@@ -113,8 +113,8 @@ export const navPrimary: DashboardNavItem[] = [
 // 	isActiveItem: false,
 // },
 // {
-// 	title: "Proverbs & Idioms",
-// 	i18nKey: "proverbsAndIdioms",
+// 	title: "Expressions",
+// 	i18nKey: "expressions",
 // 	url: "#",
 // 	icon: IconFileText,
 // 	isActiveItem: false,

@@ -24,6 +24,7 @@ export function FolktaleSelect({
 	onChange,
 	onBlur,
 	hasError,
+	disabled,
 }: {
 	id: string;
 	value: string;
@@ -32,15 +33,18 @@ export function FolktaleSelect({
 	onChange: (value: string) => void;
 	onBlur?: () => void;
 	hasError?: boolean;
+	disabled?: boolean;
 }) {
 	return (
-		<Select value={value || undefined} onValueChange={onChange}>
+		<Select value={value || undefined} onValueChange={onChange} disabled={disabled}>
 			<SelectTrigger
 				id={id}
 				onBlur={onBlur}
+				disabled={disabled}
 				className={cn(
 					"flex h-auto w-full items-center justify-between gap-2 rounded-xl border-2 border-[#0D4D4D]/15 bg-white px-3 py-2.5 text-sm text-[#0D4D4D] outline-none transition-colors focus:border-[#41A3AD] focus-visible:ring-0 focus-visible:ring-offset-0 data-[placeholder]:text-[#0D4D4D]/40 [&>span]:line-clamp-1",
 					hasError && "border-red-400",
+					disabled && "cursor-not-allowed bg-gray-100 text-gray-500",
 				)}
 			>
 				<SelectValue placeholder={placeholder} />

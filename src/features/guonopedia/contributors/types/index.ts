@@ -2,6 +2,7 @@ export const CONTRIBUTOR_SCOPES = [
 	"lyrics",
 	"customs",
 	"folktales",
+	"expression",
 	"dictionary",
 	"name",
 	"figure",

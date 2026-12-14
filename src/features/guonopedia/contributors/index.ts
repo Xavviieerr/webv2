@@ -8,6 +8,10 @@ export { FolktalesWorkspace } from "./components/FolktalesWorkspace";
 export { FolktaleDetailView } from "./components/FolktaleDetail";
 export { FolktaleCreateForm } from "./components/FolktaleCreateForm";
 export { FolktaleEditForm } from "./components/FolktaleEditForm";
+export { ExpressionsWorkspace } from "./components/ExpressionsWorkspace";
+export { ExpressionDetailView } from "./components/ExpressionDetail";
+export { ExpressionCreateForm } from "./components/ExpressionCreateForm";
+export { ExpressionEditForm } from "./components/ExpressionEditForm";
 export {
 	useApplyAsContributorMutation,
 	useGetContributorScopesQuery,

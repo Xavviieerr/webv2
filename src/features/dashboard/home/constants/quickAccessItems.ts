@@ -90,7 +90,7 @@ export const quickAccessItems: QuickAccessItem[] = [
 		isReady: false,
 	},
 	{
-		titleKey: "proverbsAndIdioms",
+		titleKey: "expressions",
 		descriptionKey: "wisdomPassedThroughGenerations",
 		countKey: "sayingsCount",
 		icon: IconFileText,

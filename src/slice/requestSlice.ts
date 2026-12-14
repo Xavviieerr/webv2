@@ -145,7 +145,7 @@ export interface ErrorResponse {
 export const apiSlice = createApi({
     reducerPath: "api",
     baseQuery: baseQueryWithReauth,
-    tagTypes: ["User", "Word", "Auth", "Dictionary", "Notification", "SupportTicket", "CommunityPost", "CommunityComment", "CommunityReply", "Place", "Contributor", "Folktale", "Custom"],
+    tagTypes: ["User", "Word", "Auth", "Dictionary", "Notification", "SupportTicket", "CommunityPost", "CommunityComment", "CommunityReply", "Place", "Contributor", "Folktale", "Custom", "Expression"],
     endpoints: (builder) => ({
         getUser: builder.query<GenericResponse<unknown>, MutationArg>({
             query: (args) => ({

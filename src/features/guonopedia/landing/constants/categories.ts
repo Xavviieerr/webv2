@@ -73,8 +73,8 @@ export const guonopediaCategories: GuonopediaCategory[] = [
     isReady: true,
   },
   {
-    titleKey: "proverbsAndIdioms",
-    descriptionKey: "idiomsDescription",
+    titleKey: "expressions",
+    descriptionKey: "expressionsDescription",
     icon: IconMessage,
     iconBg: "#1565C0",
     isReady: false,
