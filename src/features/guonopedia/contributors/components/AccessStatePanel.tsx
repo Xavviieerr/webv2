@@ -24,18 +24,18 @@ export function AccessStatePanel({
 	actionLabel,
 }: AccessStatePanelProps) {
 	return (
-		<section className="flex flex-col items-start gap-3 rounded-2xl border border-[#0D4D4D]/10 bg-[#D4E8EA] p-6">
-			<span className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#0D4D4D]">
+		<section className="flex flex-col items-start gap-3 rounded-3xl border border-primary/20 bg-secondary-foreground/5 p-6">
+			<span className="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-base-yellow">
 				{icon}
 			</span>
-			<h2 className="text-lg font-semibold text-[#0D4D4D]">{title}</h2>
-			<p className="max-w-xl text-sm leading-relaxed text-gray-600">
+			<h2 className="text-lg font-semibold text-primary">{title}</h2>
+			<p className="max-w-xl text-sm leading-relaxed text-primary/70">
 				{description}
 			</p>
 			{actionHref && actionLabel && (
 				<Link
 					href={actionHref}
-					className="mt-1 inline-flex items-center gap-2 rounded-full bg-[#0D4D4D] px-5 py-2.5 text-sm font-semibold text-white transition-opacity hover:opacity-90"
+					className="mt-1 inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-base-yellow transition-all hover:-translate-y-0.5 hover:bg-primary/90"
 				>
 					{actionLabel}
 					<IconArrowRight className="h-4 w-4" />

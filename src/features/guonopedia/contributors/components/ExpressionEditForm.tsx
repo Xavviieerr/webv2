@@ -60,7 +60,7 @@ export function ExpressionEditForm({
 				</main>
 			)}
 
-			{!isLoading && !isError && data && data.status !== "draft" && (
+			{!isLoading && !isError && data && data.status !== "draft" && data.status !== "rejected" && (
 				<main className="mx-auto flex w-full max-w-3xl flex-col gap-4 px-4 py-16">
 					<Link
 						href={`${LIST_HREF}/${data.id}`}
@@ -80,7 +80,7 @@ export function ExpressionEditForm({
 				</main>
 			)}
 
-			{!isLoading && !isError && data && data.status === "draft" && (
+			{!isLoading && !isError && data && (data.status === "draft" || data.status === "rejected") && (
 				<ExpressionEditFormContent expression={data} />
 			)}
 		</ExpressionAccessGate>
@@ -160,6 +160,7 @@ function ExpressionEditFormContent({
 			descriptionKey="editExpressionDescription"
 			submitLabelKey="saveChanges"
 			submittingLabelKey="savingChanges"
+			expressionId={expression.id}
 			isSubmitting={isSaving}
 			onSubmit={handleSubmit}
 		/>

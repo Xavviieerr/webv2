@@ -63,7 +63,7 @@ export function ExpressionAccessGate({ children }: ExpressionAccessGateProps) {
 		);
 	} else if (isLoading) {
 		body = (
-			<div className="flex items-center gap-2 py-10 text-sm text-gray-500">
+			<div className="flex items-center gap-2 py-10 text-sm text-primary/60">
 				<IconLoader2 className="h-5 w-5 animate-spin" />
 				{t("loading")}
 			</div>
@@ -75,7 +75,7 @@ export function ExpressionAccessGate({ children }: ExpressionAccessGateProps) {
 				<button
 					type="button"
 					onClick={() => refetch()}
-					className="rounded-lg bg-[#0D4D4D] px-4 py-2 text-xs font-semibold text-white"
+					className="rounded-full bg-primary px-4 py-2 text-xs font-semibold text-base-yellow"
 				>
 					{t("tryAgain")}
 				</button>
@@ -127,25 +127,25 @@ export function ExpressionAccessGate({ children }: ExpressionAccessGateProps) {
 		<main className="mx-auto flex w-full max-w-4xl flex-col gap-6 px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
 			<Link
 				href="/guonopedia/contribute"
-				className="inline-flex w-fit items-center gap-2 text-sm font-medium text-[#0D4D4D] hover:underline"
+				className="inline-flex w-fit items-center gap-2 text-sm font-medium text-primary hover:underline"
 			>
 				<IconArrowLeft className="h-4 w-4" />
 				{t("backToContributorHub")}
 			</Link>
 
-			<header className="flex flex-col gap-3 rounded-3xl bg-[#D4E8EA] p-6 sm:p-8">
+			<header className="flex flex-col gap-3 rounded-3xl border border-primary/20 bg-secondary-foreground/5 p-6 sm:p-8">
 				<div className="flex items-center gap-3">
 					<span
-						className="flex h-12 w-12 items-center justify-center rounded-2xl"
+						className="flex h-12 w-12 items-center justify-center rounded-full"
 						style={{ backgroundColor: definition.color }}
 					>
 						<Icon className="h-6 w-6 text-white" />
 					</span>
 					<div>
-						<h1 className="text-2xl font-semibold text-[#0D4D4D] sm:text-3xl">
+						<h1 className="text-2xl font-semibold text-primary sm:text-3xl">
 							{t(definition.labelKey)}
 						</h1>
-						<p className="text-sm text-gray-700">
+						<p className="text-sm text-primary/70">
 							{t(definition.descriptionKey)}
 						</p>
 					</div>

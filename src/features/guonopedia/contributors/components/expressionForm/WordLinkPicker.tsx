@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import { IconCheck, IconLoader2, IconSearch } from "@tabler/icons-react";
 import { cn } from "@/lib/utils";
 import { useLazyAutocompleteQuery } from "@/slice/wordEndpoints";
+import { inputClassName } from "./fields";
 
 interface DictionarySuggestion {
 	id?: string;
@@ -104,7 +105,7 @@ export function WordLinkPicker({
 
 	return (
 		<div className="relative">
-			<IconSearch className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#0D4D4D]/40" />
+			<IconSearch className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-primary/35" />
 			<input
 				id={id}
 				value={value}
@@ -113,28 +114,25 @@ export function WordLinkPicker({
 				onChange={(event) => onChange(event.target.value)}
 				onFocus={() => setOpen(true)}
 				onBlur={handleBlur}
-				className={cn(
-					"w-full rounded-xl border-2 border-[#0D4D4D]/15 bg-white py-2.5 pl-9 pr-9 text-sm text-[#0D4D4D] outline-none transition-colors placeholder:text-[#0D4D4D]/35 focus:border-[#41A3AD]",
-					hasError && "border-red-400",
-				)}
+				className={cn(inputClassName(Boolean(hasError)), "pl-10 pr-10")}
 			/>
 			{value.trim() && (
-				<IconCheck className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#2E7D32]" />
+				<IconCheck className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-emerald-600" />
 			)}
 
 			{showPanel && (
-				<div className="absolute left-0 right-0 top-full z-50 mt-2 overflow-hidden rounded-xl border border-[#0D4D4D]/15 bg-white shadow-xl shadow-[#0D4D4D]/10">
+				<div className="absolute left-0 right-0 top-full z-50 mt-2 overflow-hidden rounded-2xl border border-primary/10 bg-[#F2FEFF] shadow-xl shadow-primary/10">
 					{loading ? (
-						<div className="flex items-center gap-2 px-4 py-3 text-xs text-[#0D4D4D]/60">
+						<div className="flex items-center gap-2 px-4 py-3 text-xs text-primary/60">
 							<IconLoader2 className="h-4 w-4 animate-spin" />
 							{t("glossarySearching")}
 						</div>
 					) : requiresAuth ? (
-						<p className="px-4 py-3 text-xs text-[#0D4D4D]/60">
+						<p className="px-4 py-3 text-xs text-primary/60">
 							{t("glossarySearchRequiresAuth")}
 						</p>
 					) : suggestions.length === 0 ? (
-						<p className="px-4 py-3 text-xs text-[#0D4D4D]/60">
+						<p className="px-4 py-3 text-xs text-primary/60">
 							{t("glossarySearchEmpty")}
 						</p>
 					) : (
@@ -149,13 +147,13 @@ export function WordLinkPicker({
 												event.preventDefault();
 												pick(item.word, item.id);
 											}}
-											className="flex w-full min-w-0 flex-col gap-0.5 rounded-lg px-3 py-2 text-left transition-colors hover:bg-[#D4E8EA] focus:bg-[#D4E8EA] focus:outline-none"
+											className="flex w-full min-w-0 flex-col gap-0.5 rounded-lg px-3 py-2 text-left transition-colors hover:bg-secondary-foreground/20 focus:bg-secondary-foreground/20 focus:outline-none"
 										>
-											<span className="break-words text-sm font-semibold text-[#0D4D4D] [overflow-wrap:anywhere]">
+											<span className="break-words text-sm font-semibold text-primary [overflow-wrap:anywhere]">
 												{item.word}
 											</span>
 											{caption && (
-												<span className="truncate text-xs text-[#0D4D4D]/55">
+												<span className="truncate text-xs text-primary/55">
 													{caption}
 												</span>
 											)}

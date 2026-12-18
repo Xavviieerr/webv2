@@ -1,7 +1,14 @@
 "use client";
 
-import type { ChangeEventHandler, ReactNode } from "react";
+import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
+import {
+	Select,
+	SelectContent,
+	SelectItem,
+	SelectTrigger,
+	SelectValue,
+} from "@/components/ui/select";
 
 export interface SelectOption {
 	value: string;
@@ -51,12 +58,13 @@ interface TextFieldProps {
 	value: string;
 	onChange: (value: string) => void;
 	placeholder?: string;
-	type?: "text" | "tel";
+	type?: "text" | "tel" | "email";
 	error?: string;
 	optionalLabel?: string;
 	requiredLabel?: string;
 	onBlur?: () => void;
 	autoComplete?: string;
+	maxLength?: number;
 }
 
 export function TextField({
@@ -71,6 +79,7 @@ export function TextField({
 	requiredLabel,
 	onBlur,
 	autoComplete,
+	maxLength,
 }: TextFieldProps) {
 	return (
 		<Field
@@ -88,6 +97,7 @@ export function TextField({
 				onBlur={onBlur}
 				placeholder={placeholder}
 				autoComplete={autoComplete}
+				maxLength={maxLength}
 				className={cn(controlClassName, error && "border-red-400")}
 			/>
 		</Field>
@@ -98,13 +108,14 @@ interface SelectFieldProps {
 	id: string;
 	label: string;
 	value: string;
-	onChange: ChangeEventHandler<HTMLSelectElement>;
+	onChange: (value: string) => void;
 	options: SelectOption[];
 	placeholder: string;
 	error?: string;
 	optionalLabel?: string;
 	requiredLabel?: string;
 	onBlur?: () => void;
+	disabled?: boolean;
 }
 
 export function SelectField({
@@ -118,6 +129,7 @@ export function SelectField({
 	optionalLabel,
 	requiredLabel,
 	onBlur,
+	disabled,
 }: SelectFieldProps) {
 	return (
 		<Field
@@ -127,20 +139,39 @@ export function SelectField({
 			optionalLabel={optionalLabel}
 			requiredLabel={requiredLabel}
 		>
-			<select
-				id={id}
-				value={value}
-				onChange={onChange}
-				onBlur={onBlur}
-				className={cn(controlClassName, "appearance-none", error && "border-red-400")}
+			<Select
+				value={value || undefined}
+				onValueChange={onChange}
+				disabled={disabled}
 			>
-				<option value="">{placeholder}</option>
-				{options.map((option) => (
-					<option key={option.value} value={option.value}>
-						{option.label}
-					</option>
-				))}
-			</select>
+				<SelectTrigger
+					id={id}
+					onBlur={onBlur}
+					disabled={disabled}
+					className={cn(
+						"flex h-auto min-h-11 w-full items-center justify-between gap-2 rounded-xl border-2 border-[#02474F]/15 bg-white px-3 py-2.5 text-sm text-[#02474F] outline-none transition-colors focus:border-[#41A3AD] focus-visible:ring-0 focus-visible:ring-offset-0 data-[placeholder]:text-[#1A4349]/40 [&>svg]:text-[#02474F]/50 [&>svg]:transition-transform data-[state=open]:[&>svg]:rotate-180",
+						error && "border-red-400",
+						disabled && "cursor-not-allowed opacity-60",
+					)}
+				>
+					<SelectValue placeholder={placeholder} />
+				</SelectTrigger>
+				<SelectContent
+					position="popper"
+					sideOffset={6}
+					className="z-[60] max-h-72 rounded-xl border border-[#02474F]/15 bg-white p-1.5 text-[#02474F] shadow-xl shadow-[#02474F]/10"
+				>
+					{options.map((option) => (
+						<SelectItem
+							key={option.value}
+							value={option.value}
+							className="cursor-pointer rounded-lg px-2.5 py-2 text-sm focus:bg-[#D4E8EA] focus:text-[#02474F] data-[state=checked]:bg-[#D4E8EA]/70 data-[state=checked]:font-semibold"
+						>
+							{option.label}
+						</SelectItem>
+					))}
+				</SelectContent>
+			</Select>
 		</Field>
 	);
 }

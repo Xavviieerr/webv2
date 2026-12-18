@@ -18,11 +18,62 @@ const EMPTY_LIST: FolktaleListData = {
 };
 
 function extractFolktaleList(response: unknown): FolktaleListData {
-	const res = response as FolktaleListResponse | undefined;
-	if (res?.data && Array.isArray(res.data.items)) {
-		return res.data;
-	}
-	return EMPTY_LIST;
+	const res = response as
+		| (FolktaleListResponse & {
+				meta?: Record<string, unknown>;
+				pagination?: Record<string, unknown>;
+		  })
+		| undefined;
+	const container = res?.data as
+		| (FolktaleListData & { data?: unknown })
+		| undefined;
+
+	// The API has returned more than one list envelope over time:
+	// `{ data: { items } }`, `{ data: { data } }`, and a bare array.
+	const rows = Array.isArray(container?.items)
+		? container.items
+		: Array.isArray(container?.data)
+			? (container.data as FolktaleListData["items"])
+			: Array.isArray(container)
+				? (container as unknown as FolktaleListData["items"])
+				: null;
+
+	if (!rows) return EMPTY_LIST;
+
+	const data = container as FolktaleListData;
+	const meta = (res?.meta ?? res?.pagination ?? {}) as Record<string, unknown>;
+	const readNumber = (...values: unknown[]): number | undefined => {
+		for (const value of values) {
+			if (typeof value === "number" && Number.isFinite(value)) {
+				return value;
+			}
+		}
+		return undefined;
+	};
+
+	const limit =
+		readNumber(data.limit, meta.limit, rows.length) ?? FOLKTALE_PAGE_SIZE;
+	const total = readNumber(data.total, meta.total, rows.length) ?? 0;
+	const page = readNumber(data.page, meta.page) ?? 1;
+	const totalPages =
+		readNumber(data.totalPages, meta.totalPages) ??
+		(limit > 0 ? Math.max(1, Math.ceil(total / limit)) : 1);
+
+	return {
+		items: rows,
+		total,
+		totalPages,
+		hasNext:
+			typeof data.hasNext === "boolean"
+				? data.hasNext
+				: page < totalPages,
+		hasPrev:
+			typeof data.hasPrev === "boolean"
+				? data.hasPrev
+				: page > 1,
+		page,
+		limit,
+	};
 }
 
 function extractFolktaleDetail(response: unknown): FolktaleDetail {

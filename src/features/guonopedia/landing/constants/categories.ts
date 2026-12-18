@@ -77,6 +77,7 @@ export const guonopediaCategories: GuonopediaCategory[] = [
     descriptionKey: "expressionsDescription",
     icon: IconMessage,
     iconBg: "#1565C0",
-    isReady: false,
+    href: "/dashboard/expressions",
+    isReady: true,
   },
 ];

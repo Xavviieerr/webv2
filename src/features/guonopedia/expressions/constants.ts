@@ -2,6 +2,7 @@ import type {
 	ExpressionExampleType,
 	ExpressionKind,
 	ExpressionLanguage,
+	ExpressionRelationType,
 	ExpressionStatus,
 } from "./types";
 
@@ -12,6 +13,8 @@ export const EXPRESSION_CONTRIBUTE_PATH = "/guonopedia/contribute/expression";
 export const EXPRESSION_PAGE_SIZE = 9;
 
 export const ALL_EXPRESSION_KINDS = "all";
+
+export const ALL_EXPRESSION_THEMES = "all";
 
 interface LabelOption<T extends string> {
 	value: T;
@@ -55,10 +58,26 @@ export const EXPRESSION_LANGUAGE_OPTIONS: LabelOption<ExpressionLanguage>[] =
 		{ value: "others", labelKey: "expressionLanguageOthers" },
 	];
 
+/**
+ * Only these languages are offered while authoring a new expression
+ * translation. The expression itself is Urhobo, so contributors translate it
+ * into English (required) or Korean (optional).
+ */
+export const EXPRESSION_CREATION_LANGUAGE_OPTIONS: LabelOption<ExpressionLanguage>[] =
+	EXPRESSION_LANGUAGE_OPTIONS.filter(
+		(option) => option.value === "english" || option.value === "korean",
+	);
+
 export const EXPRESSION_EXAMPLE_TYPE_OPTIONS: LabelOption<ExpressionExampleType>[] =
 	[
 		{ value: "situation", labelKey: "expressionExampleTypeSituation" },
 		{ value: "dialogue", labelKey: "expressionExampleTypeDialogue" },
+	];
+
+export const EXPRESSION_RELATION_TYPE_OPTIONS: LabelOption<ExpressionRelationType>[] =
+	[
+		{ value: "related", labelKey: "expressionRelationRelated" },
+		{ value: "opposite", labelKey: "expressionRelationOpposite" },
 	];
 
 const KIND_LABEL_KEYS = new Map<string, string>(
@@ -75,6 +94,13 @@ const LANGUAGE_LABEL_KEYS = new Map<string, string>(
 
 const EXAMPLE_TYPE_LABEL_KEYS = new Map<string, string>(
 	EXPRESSION_EXAMPLE_TYPE_OPTIONS.map((option) => [
+		option.value,
+		option.labelKey,
+	]),
+);
+
+const RELATION_TYPE_LABEL_KEYS = new Map<string, string>(
+	EXPRESSION_RELATION_TYPE_OPTIONS.map((option) => [
 		option.value,
 		option.labelKey,
 	]),
@@ -100,6 +126,12 @@ export function getExpressionExampleTypeLabelKey(
 	type: string | undefined,
 ): string {
 	return EXAMPLE_TYPE_LABEL_KEYS.get(type ?? "") ?? "expressionExampleTypeSituation";
+}
+
+export function getExpressionRelationTypeLabelKey(
+	type: string | undefined,
+): string {
+	return RELATION_TYPE_LABEL_KEYS.get(type ?? "") ?? "expressionRelationRelated";
 }
 
 export function getExpressionStatusTone(status: string | undefined): {

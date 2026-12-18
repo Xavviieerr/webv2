@@ -3,7 +3,6 @@ import {
 	IconUsers,
 	IconStar,
 	IconMapPin,
-	IconFileText,
 	IconMusic,
 	IconRun,
 } from "@tabler/icons-react";
@@ -87,14 +86,6 @@ export const quickAccessItems: QuickAccessItem[] = [
 		icon: IconMapPin,
 		iconBg: "#5BC17F",
 		href: "/dashboard/places",
-		isReady: false,
-	},
-	{
-		titleKey: "expressions",
-		descriptionKey: "wisdomPassedThroughGenerations",
-		countKey: "sayingsCount",
-		icon: IconFileText,
-		iconBg: "#48CBFF",
 		isReady: false,
 	},
 	{

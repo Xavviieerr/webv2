@@ -3,27 +3,29 @@ export interface ClassOption {
 	labelKey: string;
 }
 
+// Values mirror the backend DTO enums. Keep these in sync with
+// `CreateClassApplicationDto` so submissions pass API validation.
 export const AUDIENCE_OPTIONS: ClassOption[] = [
 	{ value: "myself", labelKey: "whoMyself" },
-	{ value: "child", labelKey: "whoChild" },
-	{ value: "family", labelKey: "whoFamily" },
-	{ value: "partner", labelKey: "whoPartner" },
+	{ value: "my_child", labelKey: "whoChild" },
+	{ value: "my_family", labelKey: "whoFamily" },
+	{ value: "my_partner", labelKey: "whoPartner" },
 ];
 
 export const LEVEL_OPTIONS: ClassOption[] = [
 	{ value: "none", labelKey: "levelOptionNone" },
-	{ value: "understand", labelKey: "levelOptionUnderstand" },
-	{ value: "little", labelKey: "levelOptionLittle" },
+	{ value: "understand_only", labelKey: "levelOptionUnderstand" },
+	{ value: "speak_a_little", labelKey: "levelOptionLittle" },
 	{ value: "conversation", labelKey: "levelOptionConversation" },
-	{ value: "fluent", labelKey: "levelOptionFluent" },
+	{ value: "fluency_proverbs", labelKey: "levelOptionFluent" },
 ];
 
 export const GOAL_OPTIONS: ClassOption[] = [
-	{ value: "family", labelKey: "goalFamily" },
-	{ value: "kids", labelKey: "goalKids" },
-	{ value: "wedding", labelKey: "goalWedding" },
-	{ value: "roots", labelKey: "goalRoots" },
-	{ value: "work", labelKey: "goalWork" },
+	{ value: "speak_with_family", labelKey: "goalFamily" },
+	{ value: "teach_kids", labelKey: "goalKids" },
+	{ value: "prepare_wedding", labelKey: "goalWedding" },
+	{ value: "reconnect_roots", labelKey: "goalRoots" },
+	{ value: "work_culture", labelKey: "goalWork" },
 ];
 
 export interface DialectOption {
@@ -48,17 +50,17 @@ export const DIALECT_OPTIONS: DialectOption[] = [
 ];
 
 export const SESSION_TIME_OPTIONS: ClassOption[] = [
-	{ value: "evening", labelKey: "sessionEvening" },
-	{ value: "morning", labelKey: "sessionMorning" },
-	{ value: "afternoon", labelKey: "sessionAfternoon" },
-	{ value: "weekend", labelKey: "sessionWeekend" },
+	{ value: "evening_wat", labelKey: "sessionEvening" },
+	{ value: "morning_wat", labelKey: "sessionMorning" },
+	{ value: "afternoon_wat", labelKey: "sessionAfternoon" },
+	{ value: "weekend_only", labelKey: "sessionWeekend" },
 ];
 
 export const PACKAGE_OPTIONS: ClassOption[] = [
-	{ value: "not-sure", labelKey: "packageNotSure" },
+	{ value: "not_sure", labelKey: "packageNotSure" },
 	{ value: "starter", labelKey: "packageStarter" },
 	{ value: "standard", labelKey: "packageStandard" },
-	{ value: "intensive", labelKey: "packageIntensive" },
+	{ value: "intensive_family", labelKey: "packageIntensive" },
 ];
 
 export const PRACTICE_TIME_OPTIONS: ClassOption[] = [
@@ -66,3 +68,23 @@ export const PRACTICE_TIME_OPTIONS: ClassOption[] = [
 	{ value: "30", labelKey: "practice30" },
 	{ value: "60", labelKey: "practice60" },
 ];
+
+export const COACH_STYLE_OPTIONS: ClassOption[] = [
+	{ value: "interactive", labelKey: "coachStyleInteractive" },
+	{ value: "structured", labelKey: "coachStyleStructured" },
+	{ value: "conversational", labelKey: "coachStyleConversational" },
+	{ value: "patient", labelKey: "coachStylePatient" },
+];
+
+/**
+ * Pricing cards use the short package ids (`starter`, `standard`,
+ * `intensive`) while the application API expects `intensive_family`.
+ */
+export function packageInterestFromSelection(
+	packageId: string | null | undefined,
+): string {
+	if (!packageId) return "not_sure";
+	if (packageId === "intensive") return "intensive_family";
+	if (packageId === "not-sure") return "not_sure";
+	return packageId;
+}

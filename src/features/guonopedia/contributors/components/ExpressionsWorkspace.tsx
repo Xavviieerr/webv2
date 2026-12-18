@@ -5,22 +5,21 @@ import Link from "next/link";
 import { useTranslation } from "react-i18next";
 import {
 	IconArrowLeft,
-	IconChevronLeft,
-	IconChevronRight,
 	IconMessage,
 	IconPlus,
-	IconSearch,
 } from "@tabler/icons-react";
 import {
+	EXPRESSION_CONTRIBUTE_PATH,
 	EXPRESSION_KIND_OPTIONS,
 	EXPRESSION_PAGE_SIZE,
 	EXPRESSION_STATUS_OPTIONS,
-	EXPRESSION_CONTRIBUTE_PATH,
 } from "@/features/guonopedia/expressions/constants";
 import { useGetMyExpressionsQuery } from "../api/expressionEndpoints";
 import { ExpressionAccessGate } from "./ExpressionAccessGate";
 import { ExpressionCard } from "./ExpressionCard";
-import { ExpressionSelect } from "./expressionForm/fields";
+import { ExpressionsWorkspaceEmptyState } from "./ExpressionsWorkspaceEmptyState";
+import { ExpressionsWorkspaceFilters } from "./ExpressionsWorkspaceFilters";
+import { ExpressionsWorkspacePagination } from "./ExpressionsWorkspacePagination";
 
 const ALL_FILTER_VALUE = "all";
 const WORKSPACE_PATH = EXPRESSION_CONTRIBUTE_PATH;
@@ -81,13 +80,21 @@ export function ExpressionsWorkspace() {
 		[t],
 	);
 
-	const resetPage = () => setPage(1);
-
 	const clearFilters = () => {
 		setKind("");
 		setStatus("");
 		setPage(1);
 	};
+
+	const createLink = (
+		<Link
+			href={`${WORKSPACE_PATH}/new`}
+			className="inline-flex w-fit shrink-0 items-center justify-center gap-2 rounded-full bg-[#0D4D4D] px-5 py-2.5 text-sm font-semibold text-white transition-opacity hover:opacity-90"
+		>
+			<IconPlus className="h-4 w-4" />
+			{t("contributeExpression")}
+		</Link>
+	);
 
 	return (
 		<ExpressionAccessGate>
@@ -104,7 +111,7 @@ export function ExpressionsWorkspace() {
 					<div className="relative z-10 flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
 						<div className="flex flex-col gap-3">
 							<div className="flex items-center gap-3">
-								<span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#1565C0] text-white">
+								<span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#0D4D4D] text-white">
 									<IconMessage className="h-6 w-6" />
 								</span>
 								<div>
@@ -121,13 +128,7 @@ export function ExpressionsWorkspace() {
 							</p>
 						</div>
 
-						<Link
-							href={`${WORKSPACE_PATH}/new`}
-							className="inline-flex w-fit items-center justify-center gap-2 rounded-full bg-[#0D4D4D] px-5 py-2.5 text-sm font-semibold text-white transition-opacity hover:opacity-90"
-						>
-							<IconPlus className="h-4 w-4" />
-							{t("contributeExpression")}
-						</Link>
+						{createLink}
 					</div>
 					<div
 						aria-hidden
@@ -139,66 +140,32 @@ export function ExpressionsWorkspace() {
 					/>
 				</header>
 
-				<section className="flex flex-col gap-4 rounded-2xl border border-[#0D4D4D]/10 bg-white p-4 sm:flex-row sm:items-end sm:justify-between sm:p-5">
-					<div className="grid w-full grid-cols-1 gap-3 sm:max-w-xl sm:grid-cols-2">
-						<div className="flex flex-col gap-1.5">
-							<span className="text-xs font-semibold uppercase tracking-wide text-[#0D4D4D]/70">
-								{t("expressionFilterKind")}
-							</span>
-							<ExpressionSelect
-								id="expression-filter-kind"
-								value={kind || ALL_FILTER_VALUE}
-								placeholder={t("expressionFilterAllKinds")}
-								options={kindOptions}
-								onChange={(nextValue) => {
-									setKind(
-										nextValue === ALL_FILTER_VALUE
-											? ""
-											: nextValue,
-									);
-									resetPage();
-								}}
-							/>
-						</div>
-
-						<div className="flex flex-col gap-1.5">
-							<span className="text-xs font-semibold uppercase tracking-wide text-[#0D4D4D]/70">
-								{t("expressionFilterStatus")}
-							</span>
-							<ExpressionSelect
-								id="expression-filter-status"
-								value={status || ALL_FILTER_VALUE}
-								placeholder={t("expressionFilterAllStatuses")}
-								options={statusOptions}
-								onChange={(nextValue) => {
-									setStatus(
-										nextValue === ALL_FILTER_VALUE
-											? ""
-											: nextValue,
-									);
-									resetPage();
-								}}
-							/>
-						</div>
-					</div>
-
-					<div className="flex items-center gap-3">
-						{total > 0 && (
-							<span className="text-xs text-gray-500">
-								{t("expressionsShowing", { from, to, total })}
-							</span>
-						)}
-						{hasFilters && (
-							<button
-								type="button"
-								onClick={clearFilters}
-								className="inline-flex items-center gap-1.5 rounded-full border border-[#0D4D4D]/20 px-3.5 py-2 text-xs font-semibold text-[#0D4D4D] transition-colors hover:border-[#0D4D4D]/40 hover:bg-[#F2FEFF]"
-							>
-								{t("clearFilters")}
-							</button>
-						)}
-					</div>
-				</section>
+				<ExpressionsWorkspaceFilters
+					kind={kind}
+					status={status}
+					allValue={ALL_FILTER_VALUE}
+					kindOptions={kindOptions}
+					statusOptions={statusOptions}
+					allKindsLabel={t("expressionFilterAllKinds")}
+					allStatusesLabel={t("expressionFilterAllStatuses")}
+					total={total}
+					from={from}
+					to={to}
+					hasFilters={hasFilters}
+					onKindChange={(nextValue) => {
+						setKind(
+							nextValue === ALL_FILTER_VALUE ? "" : nextValue,
+						);
+						setPage(1);
+					}}
+					onStatusChange={(nextValue) => {
+						setStatus(
+							nextValue === ALL_FILTER_VALUE ? "" : nextValue,
+						);
+						setPage(1);
+					}}
+					onClear={clearFilters}
+				/>
 
 				{showInitialLoading && (
 					<div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -225,7 +192,7 @@ export function ExpressionsWorkspace() {
 				)}
 
 				{!showInitialLoading && !isError && total === 0 && (
-					<EmptyState
+					<ExpressionsWorkspaceEmptyState
 						title={
 							hasFilters
 								? t("noExpressionsMatchTitle")
@@ -246,13 +213,7 @@ export function ExpressionsWorkspace() {
 									{t("clearFilters")}
 								</button>
 							) : (
-								<Link
-									href={`${WORKSPACE_PATH}/new`}
-									className="inline-flex items-center gap-2 rounded-full bg-[#0D4D4D] px-5 py-2.5 text-sm font-semibold text-white transition-opacity hover:opacity-90"
-								>
-									<IconPlus className="h-4 w-4" />
-									{t("contributeExpression")}
-								</Link>
+								createLink
 							)
 						}
 					/>
@@ -270,74 +231,25 @@ export function ExpressionsWorkspace() {
 						</div>
 
 						{totalPages > 1 && (
-							<nav
-								aria-label={t("myExpressionsTitle")}
-								className="flex flex-wrap items-center justify-center gap-3 py-4"
-							>
-								<button
-									type="button"
-									onClick={() =>
-										setPage((current) =>
-											Math.max(1, current - 1),
-										)
-									}
-									disabled={currentPage <= 1 || isFetching}
-									className="inline-flex items-center gap-1.5 rounded-full border border-[#0D4D4D]/15 bg-white px-4 py-2 text-sm font-medium text-[#0D4D4D] transition-colors hover:bg-[#F2FEFF] disabled:cursor-not-allowed disabled:opacity-40"
-								>
-									<IconChevronLeft className="h-4 w-4" />
-									{t("previousPage")}
-								</button>
-								<span className="text-sm text-[#0D4D4D]/70">
-									{t("pageOfPages", {
-										page: currentPage,
-										totalPages,
-									})}
-								</span>
-								<button
-									type="button"
-									onClick={() =>
-										setPage((current) =>
-											Math.min(totalPages, current + 1),
-										)
-									}
-									disabled={
-										currentPage >= totalPages || isFetching
-									}
-									className="inline-flex items-center gap-1.5 rounded-full border border-[#0D4D4D]/15 bg-white px-4 py-2 text-sm font-medium text-[#0D4D4D] transition-colors hover:bg-[#F2FEFF] disabled:cursor-not-allowed disabled:opacity-40"
-								>
-									{t("nextPage")}
-									<IconChevronRight className="h-4 w-4" />
-								</button>
-							</nav>
+							<ExpressionsWorkspacePagination
+								currentPage={currentPage}
+								totalPages={totalPages}
+								isFetching={isFetching}
+								onPrevious={() =>
+									setPage((current) =>
+										Math.max(1, current - 1),
+									)
+								}
+								onNext={() =>
+									setPage((current) =>
+										Math.min(totalPages, current + 1),
+									)
+								}
+							/>
 						)}
 					</>
 				)}
 			</main>
 		</ExpressionAccessGate>
-	);
-}
-
-function EmptyState({
-	title,
-	description,
-	action,
-}: {
-	title: string;
-	description: string;
-	action: React.ReactNode;
-}) {
-	return (
-		<section className="flex flex-col items-start gap-4 rounded-2xl border border-[#0D4D4D]/10 bg-[#D4E8EA] p-6 sm:p-8">
-			<span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-white text-[#0D4D4D]">
-				<IconSearch className="h-5 w-5" />
-			</span>
-			<div className="flex flex-col gap-1.5">
-				<h2 className="text-lg font-semibold text-[#0D4D4D]">{title}</h2>
-				<p className="max-w-xl text-sm leading-relaxed text-gray-600">
-					{description}
-				</p>
-			</div>
-			{action}
-		</section>
 	);
 }

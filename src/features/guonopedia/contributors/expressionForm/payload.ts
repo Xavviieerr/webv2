@@ -1,8 +1,12 @@
 import type {
+	AddExpressionRelationPayload,
+	CreateExampleTranslationPayload,
 	CreateExpressionExample,
 	CreateExpressionPayload,
 	CreateExpressionTranslation,
 	CreateExpressionWord,
+	CreateExpressionWordTranslation,
+	CreateWordTranslationPayload,
 	ExpressionKind,
 	UpdateExpressionCorePayload,
 	UpdateExpressionExamplePayload,
@@ -14,6 +18,7 @@ import {
 	cleanText,
 	type ExampleDraft,
 	type ExpressionFormState,
+	type RelationDraft,
 	type TranslationDraft,
 	type WordDraft,
 } from "./types";
@@ -33,6 +38,24 @@ export function buildTranslationPayload(
 	return payload;
 }
 
+export function buildWordTranslationPayload(
+	entry: WordDraft["translations"][number],
+): CreateWordTranslationPayload | null {
+	const language = entry.language.trim();
+	const gloss = entry.gloss.trim();
+	if (!language || !gloss) return null;
+	return { language, gloss };
+}
+
+export function buildExampleTranslationPayload(
+	entry: ExampleDraft["translations"][number],
+): CreateExampleTranslationPayload | null {
+	const language = entry.language.trim();
+	const content = entry.content.trim();
+	if (!language || !content) return null;
+	return { language, content };
+}
+
 export function buildExamplePayload(
 	example: ExampleDraft,
 	order: number,
@@ -40,11 +63,24 @@ export function buildExamplePayload(
 	const content = example.content.trim();
 	const type = example.type.trim();
 	if (!content || !type) return null;
-	return {
+
+	const payload: CreateExpressionExample = {
 		type: type as CreateExpressionExample["type"],
 		content,
 		order,
 	};
+
+	const seenLanguages = new Set<string>();
+	const translations = example.translations
+		.map(buildExampleTranslationPayload)
+		.filter((entry): entry is CreateExampleTranslationPayload => {
+			if (!entry || seenLanguages.has(entry.language)) return false;
+			seenLanguages.add(entry.language);
+			return true;
+		});
+	if (translations.length) payload.translations = translations;
+
+	return payload;
 }
 
 export function buildWordPayload(
@@ -61,13 +97,38 @@ export function buildWordPayload(
 	if (linkedWordId && isUuid(linkedWordId)) {
 		payload.linkedWordId = linkedWordId;
 	}
+
+	const seenLanguages = new Set<string>();
+	const translations = word.translations
+		.map(buildWordTranslationPayload)
+		.filter((entry): entry is CreateExpressionWordTranslation => {
+			if (!entry || seenLanguages.has(entry.language)) return false;
+			seenLanguages.add(entry.language);
+			return true;
+		});
+	if (translations.length) payload.translations = translations;
+
 	return payload;
 }
 
+function uniqueStrings(values: string[]): string[] {
+	return Array.from(
+		new Set(values.map((value) => value.trim()).filter(Boolean)),
+	);
+}
+
+function parseDuration(value: string): number | undefined {
+	const trimmed = value.trim();
+	if (!trimmed) return undefined;
+	const parsed = Number(trimmed);
+	if (!Number.isFinite(parsed) || parsed < 0) return undefined;
+	return parsed;
+}
+
 /**
- * Build the expression payload the API accepts. Nested relations and themes
- * are intentionally omitted: relations use a separate sub-resource and the
- * theme catalog is not available to contributors yet.
+ * Build the expression payload the API accepts. Nested translations, words,
+ * examples and theme ids are sent inline. Relations cannot be sent here; they
+ * are created through `/expressions/{id}/related` after the draft exists.
  */
 export function buildExpressionPayload(
 	form: ExpressionFormState,
@@ -86,24 +147,30 @@ export function buildExpressionPayload(
 	const region = cleanText(form.region);
 	if (region) payload.region = region;
 
+	const audioUrl = cleanText(form.audioUrl);
+	if (audioUrl) payload.audioUrl = audioUrl;
+
+	const audioDurationSeconds = parseDuration(form.audioDurationSeconds);
+	if (audioDurationSeconds !== undefined) {
+		payload.audioDurationSeconds = audioDurationSeconds;
+	}
+
+	const speakerName = cleanText(form.speakerName);
+	if (speakerName) payload.speakerName = speakerName;
+
 	const originNote = cleanText(form.originNote);
 	if (originNote) payload.originNote = originNote;
 
 	const originFolktaleId = form.originFolktaleId.trim();
-	if (originFolktaleId && isUuid(originFolktaleId)) {
+	if (originFolktaleId) {
 		payload.originFolktaleId = originFolktaleId;
 	}
 
-	const variants = form.variants
-		.map((variant) => variant.trim())
-		.filter(Boolean)
-		.filter(
-			(variant, index, list) =>
-				list.findIndex(
-					(item) => item.toLowerCase() === variant.toLowerCase(),
-				) === index,
-		);
+	const variants = uniqueStrings(form.variants);
 	if (variants.length) payload.variants = variants;
+
+	const themeIds = uniqueStrings(form.themeIds);
+	if (themeIds.length) payload.themeIds = themeIds;
 
 	const translations = form.translations
 		.map((entry) =>
@@ -130,19 +197,11 @@ export function buildExpressionPayload(
 export function buildCoreUpdatePayload(
 	form: ExpressionFormState,
 ): UpdateExpressionCorePayload {
-	const variants = form.variants
-		.map((variant) => variant.trim())
-		.filter(Boolean)
-		.filter(
-			(variant, index, list) =>
-				list.findIndex(
-					(item) => item.toLowerCase() === variant.toLowerCase(),
-				) === index,
-		);
+	const variants = uniqueStrings(form.variants);
 
 	const originFolktaleId = form.originFolktaleId.trim();
 
-	return {
+	const payload: UpdateExpressionCorePayload = {
 		text: form.text.trim(),
 		kind: form.kind as ExpressionKind,
 		meaning: cleanText(form.meaning) ?? null,
@@ -152,8 +211,21 @@ export function buildCoreUpdatePayload(
 		variants,
 		region: cleanText(form.region) ?? null,
 		originNote: cleanText(form.originNote) ?? null,
-		originFolktaleId: isUuid(originFolktaleId) ? originFolktaleId : null,
+		originFolktaleId: originFolktaleId || null,
 	};
+
+	const audioUrl = cleanText(form.audioUrl);
+	if (audioUrl) payload.audioUrl = audioUrl;
+
+	const audioDurationSeconds = parseDuration(form.audioDurationSeconds);
+	if (audioDurationSeconds !== undefined) {
+		payload.audioDurationSeconds = audioDurationSeconds;
+	}
+
+	const speakerName = cleanText(form.speakerName);
+	if (speakerName) payload.speakerName = speakerName;
+
+	return payload;
 }
 
 export function buildWordUpdatePayload(
@@ -187,5 +259,16 @@ export function buildTranslationUpdatePayload(
 		meaning: entry.meaning.trim(),
 		literalTranslation: cleanText(entry.literalTranslation) ?? null,
 		answer: cleanText(entry.answer) ?? null,
+	};
+}
+
+export function buildRelationPayload(
+	relation: RelationDraft,
+): AddExpressionRelationPayload {
+	return {
+		relatedExpressionId: relation.relatedExpressionId.trim(),
+		relationType: relation.relationType,
+		// The DTO lists `note` as required; the API accepts an empty string.
+		note: cleanText(relation.note) ?? "",
 	};
 }

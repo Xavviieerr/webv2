@@ -2,19 +2,33 @@
 
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import { IconPlus, IconTrash } from "@tabler/icons-react";
-import { cn } from "@/lib/utils";
-import { useGetPublishedFolktalesQuery } from "@/features/guonopedia/folktales/api/folktaleReaderEndpoints";
+import {
+	IconArrowRight,
+	IconVocabulary,
+} from "@tabler/icons-react";
+import {
+	EXPRESSION_CREATION_LANGUAGE_OPTIONS,
+} from "@/features/guonopedia/expressions/constants";
 import type { ExpressionDraftController } from "../../expressionForm/useExpressionDraft";
-import { ExpressionSelect, Field, inputClassName } from "./fields";
-import { WordLinkPicker } from "./WordLinkPicker";
+import type { ExpressionStep } from "../../expressionForm/types";
+import { OriginFolktalePanel } from "./OriginFolktalePanel";
+import { Panel, SectionHeading, AddButton } from "./ui";
+import { RelationPicker } from "./RelationPicker";
+import { ThemePicker } from "./ThemePicker";
+import { WordCard } from "./WordCard";
 
-const NO_FOLKTALE = "none";
+const WORDS_STEP: ExpressionStep = 3;
 
+/**
+ * Compose the optional step: themes, relations, words and origin metadata.
+ * Each block owns its own data access and validation lookups.
+ */
 export function WordsOriginStep({
 	draft,
+	expressionId,
 }: {
 	draft: ExpressionDraftController;
+	expressionId?: string;
 }) {
 	const { t } = useTranslation("common");
 	const {
@@ -26,213 +40,90 @@ export function WordsOriginStep({
 		addWord,
 		updateWord,
 		removeWord,
+		addWordTranslation,
+		updateWordTranslation,
+		removeWordTranslation,
 	} = draft;
-	const step = 3;
 
-	const { data: folktales, isLoading: isLoadingFolktales, isError: folktalesError } =
-		useGetPublishedFolktalesQuery({ limit: 50 });
-
-	const folktaleOptions = useMemo(() => {
-		const options = [
-			{
-				value: NO_FOLKTALE,
-				label: t("expressionNoOriginFolktale"),
-			},
-		];
-		(folktales?.items ?? []).forEach((folktale) => {
-			options.push({
-				value: folktale.id,
-				label: folktale.title,
-			});
-		});
-		// The origin list is not available to every role yet. Keep a linked
-		// folktale selectable so an existing draft never looks unlinked.
-		if (
-			form.originFolktaleId &&
-			!options.some((option) => option.value === form.originFolktaleId)
-		) {
-			options.push({
-				value: form.originFolktaleId,
-				label: t("expressionOriginFolktaleLinked"),
-			});
-		}
-		return options;
-	}, [folktales, form.originFolktaleId, t]);
+	const languageOptions = useMemo(
+		() =>
+			EXPRESSION_CREATION_LANGUAGE_OPTIONS.map((option) => ({
+				value: option.value,
+				label: t(option.labelKey),
+			})),
+		[t],
+	);
 
 	return (
-		<div className="flex flex-col gap-7">
-			<section className="flex flex-col gap-4">
-				<div className="flex flex-col gap-1">
-					<h3 className="text-base font-semibold text-[#0D4D4D]">
-						{t("expressionWordsTitle")}
-					</h3>
-					<p className="text-sm text-[#0D4D4D]/70">
-						{t("expressionWordsHint")}
-					</p>
-				</div>
+		<div className="flex flex-col gap-6">
+			<Panel>
+				<ThemePicker draft={draft} />
+			</Panel>
+
+			<Panel>
+				<RelationPicker draft={draft} expressionId={expressionId} />
+			</Panel>
+
+			<Panel>
+				<SectionHeading
+					icon={IconVocabulary}
+					title={t("expressionWordsTitle")}
+					hint={t("expressionWordsHint")}
+					badge={t("optional")}
+				/>
+
+				<p className="flex items-start gap-2 rounded-2xl border border-dashed border-primary/20 bg-secondary-foreground/5 px-4 py-3 text-xs leading-relaxed text-primary/65">
+					<IconArrowRight className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+					{t("expressionWordsWorkflowHint")}
+				</p>
 
 				{form.words.length === 0 && (
-					<p className="text-sm text-[#0D4D4D]/60">
+					<p className="rounded-2xl border border-dashed border-primary/20 bg-secondary-foreground/5 px-4 py-5 text-sm text-primary/55">
 						{t("expressionNoWords")}
 					</p>
 				)}
 
-				{form.words.map((entry, index) => (
-					<div
-						key={index}
-						className="flex flex-col gap-4 rounded-xl border border-[#0D4D4D]/10 bg-white p-4"
-					>
-						<div className="flex items-center justify-between gap-2">
-							<span className="text-xs font-bold uppercase tracking-[0.14em] text-[#0D4D4D]/50">
-								{t("expressionWordNumber", { number: index + 1 })}
-							</span>
-							<button
-								type="button"
-								onClick={() => removeWord(index)}
-								className="inline-flex items-center gap-1 text-xs font-semibold text-red-600 hover:underline"
-							>
-								<IconTrash className="h-3.5 w-3.5" />
-								{t("removeLabel")}
-							</button>
-						</div>
-
-						<div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-							<Field
-								id={`expression-word-${index}`}
-								label={t("expressionWordLabel")}
-								required
-								error={
-									showError(`word-${index}-word`, step) &&
-									wordErrors[`word-${index}-word`]
-										? t(wordErrors[`word-${index}-word`])
-										: undefined
-								}
-							>
-								<WordLinkPicker
-									id={`expression-word-${index}`}
-									value={entry.word}
-									hasError={Boolean(
-										wordErrors[`word-${index}-word`],
-									)}
-									onChange={(value) =>
-										updateWord(index, {
-											word: value,
-											linkedWordId: "",
-										})
-									}
-									onSelect={(word, wordId) =>
-										updateWord(index, {
-											word,
-											linkedWordId: wordId ?? "",
-										})
-									}
-									onBlur={() =>
-										markTouched(`word-${index}-word`)
-									}
-								/>
-								{entry.linkedWordId && (
-									<p className="text-xs font-medium text-[#2E7D32]">
-										{t("expressionWordLinked")}
-									</p>
-								)}
-							</Field>
-
-							<Field
-								id={`expression-word-pronunciation-${index}`}
-								label={t("pronunciation")}
-								optional
-							>
-								<input
-									id={`expression-word-pronunciation-${index}`}
-									value={entry.pronunciation}
-									onChange={(event) =>
-										updateWord(index, {
-											pronunciation: event.target.value,
-										})
-									}
-									placeholder={t(
-										"expressionWordPronunciationPlaceholder",
-									)}
-									className={inputClassName()}
-								/>
-							</Field>
-						</div>
-
-						{wordErrors[`word-${index}-linkedWordId`] && (
-							<p className="text-xs font-medium text-red-600">
-								{t(wordErrors[`word-${index}-linkedWordId`])}
-							</p>
-						)}
-					</div>
-				))}
-
-				<button
-					type="button"
-					onClick={addWord}
-					className="inline-flex w-fit items-center gap-2 rounded-full border border-[#0D4D4D]/20 bg-white px-4 py-2 text-xs font-semibold text-[#0D4D4D] transition-colors hover:border-[#0D4D4D]/40"
-				>
-					<IconPlus className="h-3.5 w-3.5" />
-					{t("expressionAddWord")}
-				</button>
-			</section>
-
-			<div className="border-t border-[#0D4D4D]/10" />
-
-			<section className="flex flex-col gap-4">
-				<div className="flex flex-col gap-1">
-					<h3 className="text-base font-semibold text-[#0D4D4D]">
-						{t("expressionOriginTitle")}
-					</h3>
-					<p className="text-sm text-[#0D4D4D]/70">
-						{t("expressionOriginHint")}
-					</p>
+				<div className="flex flex-col gap-5">
+					{form.words.map((entry, index) => (
+						<WordCard
+							key={index}
+							index={index}
+							entry={entry}
+							step={WORDS_STEP}
+							languageOptions={languageOptions}
+							wordErrors={wordErrors}
+							showError={showError}
+							markTouched={markTouched}
+							onUpdate={(patch) => updateWord(index, patch)}
+							onRemove={() => removeWord(index)}
+							onUpdateTranslation={(translationIndex, patch) =>
+								updateWordTranslation(
+									index,
+									translationIndex,
+									patch,
+								)
+							}
+							onRemoveTranslation={(translationIndex) =>
+								removeWordTranslation(index, translationIndex)
+							}
+							onAddTranslation={() => addWordTranslation(index)}
+						/>
+					))}
 				</div>
 
-				<Field
-					id="expression-origin-folktale"
-					label={t("expressionOriginFolktaleLabel")}
-					optional
-					hint={
-						isLoadingFolktales
-							? t("loading")
-							: folktalesError
-								? t("expressionOriginUnavailable")
-								: t("expressionOriginFolktaleHint")
-					}
-				>
-					<ExpressionSelect
-						id="expression-origin-folktale"
-						value={form.originFolktaleId || NO_FOLKTALE}
-						placeholder={t("expressionNoOriginFolktale")}
-						options={folktaleOptions}
-						onChange={(value) =>
-							update(
-								"originFolktaleId",
-								value === NO_FOLKTALE ? "" : value,
-							)
-						}
-					/>
-				</Field>
+				<AddButton label={t("expressionAddWord")} onClick={addWord} />
+			</Panel>
 
-				<Field
-					id="expression-origin-note"
-					label={t("sourceNoteLabel")}
-					optional
-				>
-					<textarea
-						id="expression-origin-note"
-						rows={3}
-						value={form.originNote}
-						onChange={(event) =>
-							update("originNote", event.target.value)
-						}
-						placeholder={t("expressionOriginNotePlaceholder")}
-						className={cn(inputClassName(), "resize-y")}
-					/>
-				</Field>
-			</section>
+			<OriginFolktalePanel
+				originFolktaleId={form.originFolktaleId}
+				originNote={form.originNote}
+				onOriginFolktaleChange={(folktaleId) =>
+					update("originFolktaleId", folktaleId)
+				}
+				onOriginNoteChange={(note) => update("originNote", note)}
+			/>
 
-			<p className="text-xs text-[#0D4D4D]/60">
+			<p className="text-xs text-primary/50">
 				{t("expressionOptionalStepHint")}
 			</p>
 		</div>

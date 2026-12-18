@@ -3,6 +3,7 @@ import { isUuid } from "@/features/guonopedia/expressions/utils";
 import {
 	EXPRESSION_EXAMPLE_TYPES,
 	EXPRESSION_LANGUAGES,
+	EXPRESSION_RELATION_TYPES,
 } from "@/features/guonopedia/expressions/types";
 import type {
 	ExampleDraft,
@@ -10,6 +11,10 @@ import type {
 	TranslationDraft,
 	WordDraft,
 } from "./types";
+
+function isSupportedLanguage(language: string): boolean {
+	return (EXPRESSION_LANGUAGES as readonly string[]).includes(language);
+}
 
 export function getCoreErrors(form: ExpressionFormState): Record<string, string> {
 	const parsed = expressionCoreDraftSchema.safeParse({
@@ -47,9 +52,7 @@ export function getTranslationErrors(
 
 		if (!language) {
 			errors[`translation-${index}-language`] = "requiredField";
-		} else if (
-			!(EXPRESSION_LANGUAGES as readonly string[]).includes(language)
-		) {
+		} else if (!isSupportedLanguage(language)) {
 			errors[`translation-${index}-language`] = "requiredField";
 		} else if (seenLanguages.has(language)) {
 			errors[`translation-${index}-language`] =
@@ -89,6 +92,33 @@ export function getExampleErrors(
 		if (!example.content.trim()) {
 			errors[`example-${index}-content`] = "requiredField";
 		}
+
+		const seenLanguages = new Set<string>(
+			example.translations
+				.filter((translation) => translation.id)
+				.map((translation) => translation.language),
+		);
+
+		example.translations.forEach((translation, translationIndex) => {
+			if (translation.id) return;
+
+			const key = `example-${index}-translation-${translationIndex}`;
+			const language = translation.language.trim();
+			const content = translation.content.trim();
+			if (!language && !content) return;
+
+			if (!language || !isSupportedLanguage(language)) {
+				errors[`${key}-language`] = "requiredField";
+			} else if (seenLanguages.has(language)) {
+				errors[`${key}-language`] = "expressionDuplicateLanguage";
+			} else {
+				seenLanguages.add(language);
+			}
+
+			if (!content) {
+				errors[`${key}-content`] = "requiredField";
+			}
+		});
 	});
 
 	return errors;
@@ -113,6 +143,65 @@ export function getWordErrors(words: WordDraft[]): Record<string, string> {
 		if (word.linkedWordId.trim() && !isUuid(word.linkedWordId.trim())) {
 			errors[`word-${index}-linkedWordId`] = "expressionInvalidWordLink";
 		}
+
+		const seenLanguages = new Set<string>(
+			word.translations
+				.filter((translation) => translation.id)
+				.map((translation) => translation.language),
+		);
+
+		word.translations.forEach((translation, translationIndex) => {
+			if (translation.id) return;
+
+			const key = `word-${index}-translation-${translationIndex}`;
+			const language = translation.language.trim();
+			const gloss = translation.gloss.trim();
+			if (!language && !gloss) return;
+
+			if (!language || !isSupportedLanguage(language)) {
+				errors[`${key}-language`] = "requiredField";
+			} else if (seenLanguages.has(language)) {
+				errors[`${key}-language`] = "expressionDuplicateLanguage";
+			} else {
+				seenLanguages.add(language);
+			}
+
+			if (!gloss) {
+				errors[`${key}-gloss`] = "requiredField";
+			}
+		});
+	});
+
+	return errors;
+}
+
+export function getRelationErrors(
+	relations: ExpressionFormState["relations"],
+): Record<string, string> {
+	const errors: Record<string, string> = {};
+	const seenTargets = new Set<string>();
+
+	relations.forEach((relation, index) => {
+		const target = relation.relatedExpressionId.trim();
+		if (!target) {
+			errors[`relation-${index}-target`] = "requiredField";
+			return;
+		}
+
+		if (seenTargets.has(target)) {
+			errors[`relation-${index}-target`] = "expressionDuplicateRelation";
+		} else {
+			seenTargets.add(target);
+		}
+
+		if (
+			!relation.relationType ||
+			!(EXPRESSION_RELATION_TYPES as readonly string[]).includes(
+				relation.relationType,
+			)
+		) {
+			errors[`relation-${index}-type`] = "requiredField";
+		}
 	});
 
 	return errors;
@@ -120,8 +209,7 @@ export function getWordErrors(words: WordDraft[]): Record<string, string> {
 
 /**
  * Review-screen readiness notices. These do not block saving a draft; they
- * explain what the backend will require before the entry is accepted for
- * review.
+ * explain what the backend requires before an entry is accepted for review.
  */
 export function getReadinessIssues(form: ExpressionFormState): string[] {
 	const issues: string[] = [];
@@ -132,9 +220,7 @@ export function getReadinessIssues(form: ExpressionFormState): string[] {
 	);
 	if (!hasEnglish) issues.push("expressionReadinessEnglish");
 
-	// Themes are mandatory server-side, but there is no contributor theme
-	// catalog yet, so every draft is missing this requirement.
-	issues.push("expressionReadinessTheme");
+	if (form.themeIds.length === 0) issues.push("expressionReadinessTheme");
 
 	return issues;
 }

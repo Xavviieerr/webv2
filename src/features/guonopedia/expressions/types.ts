@@ -64,10 +64,19 @@ export interface ExpressionTheme {
 	id: string;
 	name?: string;
 	slug?: string | null;
-	isActive?: boolean | null;
 	description?: string | null;
+	icon?: string | null;
+	order?: number | null;
+	/** Number of expressions currently using the theme. */
+	count?: number | null;
+	isActive?: boolean | null;
 	createdAt?: string;
 	updatedAt?: string;
+}
+
+export interface ExpressionThemeListResponse {
+	data: ExpressionTheme[];
+	message?: string;
 }
 
 export interface ExpressionTranslation {
@@ -82,6 +91,22 @@ export interface ExpressionTranslation {
 	updatedAt?: string;
 }
 
+export interface ExpressionWordTranslation {
+	id?: string;
+	expressionWordId?: string;
+	language: ExpressionLanguage | string;
+	gloss: string;
+	createdAt?: string;
+}
+
+export interface ExpressionExampleTranslation {
+	id?: string;
+	exampleId?: string;
+	language: ExpressionLanguage | string;
+	content: string;
+	createdAt?: string;
+}
+
 export interface ExpressionWord {
 	id?: string;
 	expressionId?: string;
@@ -89,7 +114,7 @@ export interface ExpressionWord {
 	word: string;
 	pronunciation?: string | null;
 	linkedWordId?: string | null;
-	translations?: unknown[];
+	translations?: ExpressionWordTranslation[];
 	createdAt?: string;
 }
 
@@ -99,15 +124,27 @@ export interface ExpressionExample {
 	type: ExpressionExampleType | string;
 	content: string;
 	order?: number;
+	translations?: ExpressionExampleTranslation[];
 	createdAt?: string;
 	updatedAt?: string;
 }
 
+export interface ExpressionRelationTarget {
+	id: string;
+	text: string;
+	kind?: string | null;
+	relationType?: ExpressionRelationType | string;
+	note?: string | null;
+}
+
 export interface ExpressionRelation {
 	id?: string;
+	expressionId?: string;
 	relationType: ExpressionRelationType | string;
 	relatedExpressionId: string;
-	relatedExpression?: ExpressionListItem | null;
+	relatedExpression?: ExpressionRelationTarget | null;
+	note?: string | null;
+	createdBy?: string | null;
 	createdAt?: string;
 }
 
@@ -115,9 +152,11 @@ export interface ExpressionListItem {
 	id: string;
 	text: string;
 	kind: ExpressionKind | string;
+	meaning?: string | null;
 	audioUrl?: string | null;
 	status: ExpressionStatus | string;
 	rejectionReason?: string | null;
+	themes?: ExpressionTheme[];
 	createdAt: string;
 	updatedAt: string;
 }
@@ -142,6 +181,23 @@ export interface ExpressionListParams {
 	limit?: number;
 	kind?: string;
 	status?: string;
+	search?: string;
+	language?: string;
+	region?: string;
+	/** Theme slug, not the theme id. */
+	theme?: string;
+}
+
+/** Query used by the public reader. */
+export interface PublishedExpressionListParams {
+	page?: number;
+	limit?: number;
+	search?: string;
+	kind?: string;
+	language?: string;
+	region?: string;
+	/** Theme slug, not the theme id. */
+	theme?: string;
 }
 
 export interface ExpressionDetail
@@ -178,6 +234,41 @@ export interface ExpressionDetailResponse {
 	message?: string;
 }
 
+export interface ResolvedExpressionWord extends ExpressionWord {
+	/** Localised gloss returned when the detail request includes `lang`. */
+	gloss?: string | null;
+	translation?: string | null;
+}
+
+export interface ResolvedExpressionExample extends ExpressionExample {
+	/** Localised example returned when the detail request includes `lang`. */
+	translation?: string | null;
+}
+
+/**
+ * `GET /expressions/{id}?lang=` resolves the record for one reader language:
+ * it flattens the requested translation, exposes the languages that can be
+ * switched to, and splits relations into `related`/`opposite`.
+ */
+export interface ResolvedExpressionDetail
+	extends Omit<ExpressionDetail, "words" | "examples" | "relations"> {
+	shownLanguage?: string | null;
+	availableLanguages?: string[];
+	isTranslated?: boolean;
+	translation?: string | null;
+	literalTranslation?: string | null;
+	gloss?: string | null;
+	words?: ResolvedExpressionWord[];
+	examples?: ResolvedExpressionExample[];
+	related?: ExpressionRelationTarget[];
+	opposite?: ExpressionRelationTarget[];
+}
+
+export interface ResolvedExpressionDetailResponse {
+	data: ResolvedExpressionDetail;
+	message?: string;
+}
+
 export interface CreateExpressionTranslation {
 	language: ExpressionLanguage | string;
 	meaning: string;
@@ -185,17 +276,29 @@ export interface CreateExpressionTranslation {
 	answer?: string;
 }
 
+export interface CreateExpressionWordTranslation {
+	language: ExpressionLanguage | string;
+	gloss: string;
+}
+
+export interface CreateExpressionExampleTranslation {
+	language: ExpressionLanguage | string;
+	content: string;
+}
+
 export interface CreateExpressionWord {
 	word: string;
 	position: number;
 	pronunciation?: string;
 	linkedWordId?: string;
+	translations?: CreateExpressionWordTranslation[];
 }
 
 export interface CreateExpressionExample {
 	type: ExpressionExampleType;
 	content: string;
 	order?: number;
+	translations?: CreateExpressionExampleTranslation[];
 }
 
 export interface CreateExpressionPayload {
@@ -233,8 +336,36 @@ export interface UpdateExpressionCorePayload {
 	answer?: string | null;
 	variants?: string[];
 	region?: string | null;
+	audioUrl?: string;
+	audioDurationSeconds?: number;
+	speakerName?: string;
 	originFolktaleId?: string | null;
 	originNote?: string | null;
+}
+
+export interface SetExpressionThemesPayload {
+	themeIds: string[];
+}
+
+export interface AddExpressionRelationPayload {
+	relatedExpressionId: string;
+	relationType: ExpressionRelationType | string;
+	note?: string;
+}
+
+export interface CreateWordTranslationPayload {
+	language: ExpressionLanguage | string;
+	gloss: string;
+}
+
+export interface CreateExampleTranslationPayload {
+	language: ExpressionLanguage | string;
+	content: string;
+}
+
+export interface ExpressionStatusResponse {
+	data?: { id: string; status: string };
+	message?: string;
 }
 
 export interface UpdateExpressionWordPayload {
@@ -256,9 +387,10 @@ export interface UpdateExpressionTranslationPayload {
 	answer?: string | null;
 }
 
-/** Normalised query used by the contributor workspace filters. */
+/** Normalised query used by the public expression reader. */
 export interface ExpressionQuery {
 	kind: string;
-	status: string;
+	theme: string;
+	search: string;
 	page: number;
 }

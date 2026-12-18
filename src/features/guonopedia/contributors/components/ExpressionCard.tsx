@@ -21,55 +21,93 @@ interface ExpressionCardProps {
 	expression: ExpressionListItem;
 }
 
+/**
+ * Contributor card for one expression. It mirrors the density of the names
+ * directory: kind and status at the top, the expression and its meaning in the
+ * middle, themes as chips, and the updated date in the footer.
+ */
 export function ExpressionCard({ expression }: ExpressionCardProps) {
 	const { t } = useTranslation("common");
 	const updatedAt = expression.updatedAt || expression.createdAt;
 	const isRejected = expression.status === "rejected";
+	const themes = expression.themes ?? [];
 
 	return (
 		<Link
 			href={`${LIST_HREF}/${expression.id}`}
-			className="group flex min-h-[240px] flex-col overflow-hidden rounded-2xl border border-[#0D4D4D]/10 bg-[#D4E8EA] p-5 transition-all hover:-translate-y-0.5 hover:border-[#0D4D4D]/25 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D4D4D] focus-visible:ring-offset-2"
+			className="group relative flex flex-col overflow-hidden rounded-2xl border border-primary/20 bg-secondary-foreground/5 p-4 transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-lg hover:shadow-primary/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 sm:p-5"
 		>
-			<div className="flex items-start justify-between gap-3">
-				<span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#1565C0] text-white">
-					<IconMessage className="h-5 w-5" />
+			<span
+				aria-hidden
+				className="pointer-events-none absolute -right-10 -top-10 h-24 w-24 rounded-full bg-primary/5 transition-transform duration-300 group-hover:scale-125"
+			/>
+
+			<div className="relative flex items-start justify-between gap-2">
+				<span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary text-base-yellow">
+					<IconMessage className="h-[18px] w-[18px]" />
 				</span>
 				<ExpressionStatusBadge status={expression.status} />
 			</div>
 
-			<div className="mt-4 flex flex-1 flex-col gap-2">
-				<span className="w-fit rounded-full border border-[#0D4D4D]/15 bg-white/70 px-2.5 py-0.5 text-[11px] font-semibold text-[#0D4D4D]">
+			<div className="relative mt-3 flex flex-wrap items-center gap-1.5">
+				<span className="w-fit rounded-full border border-dashed border-primary/30 bg-primary/10 px-2.5 py-0.5 text-[11px] font-semibold text-primary">
 					{t(getExpressionKindLabelKey(expression.kind))}
 				</span>
-				<h3 className="line-clamp-3 break-words text-base font-semibold leading-snug text-[#0D4D4D] group-hover:underline group-hover:underline-offset-4 [overflow-wrap:anywhere]">
-					{expression.text}
-				</h3>
-
-				{isRejected && expression.rejectionReason && (
-					<div className="flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-800">
-						<IconAlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
-						<span className="min-w-0">
-							<span className="block font-semibold">
-								{t("reviewerNote")}
-							</span>
-							<span className="line-clamp-2">
-								{expression.rejectionReason}
-							</span>
-						</span>
-					</div>
-				)}
 			</div>
 
-			<div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#0D4D4D]/10 pt-3 text-xs text-gray-500">
-				{formatExpressionDate(updatedAt) && (
+			<h3 className="relative mt-2 line-clamp-2 break-words text-base font-semibold leading-snug text-primary [overflow-wrap:anywhere]">
+				{expression.text}
+			</h3>
+
+			{expression.meaning && (
+				<p className="relative mt-1 line-clamp-2 break-words text-[13px] leading-relaxed text-primary/60 [overflow-wrap:anywhere]">
+					{expression.meaning}
+				</p>
+			)}
+
+			{isRejected && expression.rejectionReason && (
+				<div className="relative mt-3 flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-800">
+					<IconAlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
+					<span className="min-w-0">
+						<span className="block font-semibold">
+							{t("reviewerNote")}
+						</span>
+						<span className="line-clamp-2">
+							{expression.rejectionReason}
+						</span>
+					</span>
+				</div>
+			)}
+
+			{themes.length > 0 && (
+				<div className="relative mt-3 flex flex-wrap gap-1.5">
+					{themes.slice(0, 3).map((theme) => (
+						<span
+							key={theme.id}
+							className="rounded-full border border-dashed border-primary/20 bg-primary/5 px-2.5 py-0.5 text-[11px] font-medium text-primary/70"
+						>
+							{theme.name ?? theme.slug ?? theme.id}
+						</span>
+					))}
+					{themes.length > 3 && (
+						<span className="rounded-full bg-primary/5 px-2 py-0.5 text-[11px] font-medium text-primary/55">
+							+{themes.length - 3}
+						</span>
+					)}
+				</div>
+			)}
+
+			<div className="relative mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-primary/10 pt-3 text-xs text-primary/50">
+				{formatExpressionDate(updatedAt) ? (
 					<span>
 						{t("updatedOnDate", {
 							date: formatExpressionDate(updatedAt),
 						})}
 					</span>
+				) : (
+					<span />
 				)}
-				<span className="inline-flex items-center gap-1 text-sm font-semibold text-[#0D4D4D]">
+				<span className="inline-flex items-center gap-1 text-[13px] font-semibold text-primary/70 transition-colors group-hover:text-primary">
 					{t("viewExpression")}
 					<IconArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
 				</span>

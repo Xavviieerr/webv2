@@ -15,50 +15,71 @@ export function StepIndicator({
 	const { t } = useTranslation("common");
 
 	return (
-		<ol className="flex flex-wrap items-center gap-2">
-			{EXPRESSION_STEPS.map((item) => {
-				const isCurrent = item.id === step;
-				const isDone = item.id < step;
+		<nav
+			aria-label={t("expressionStepsLabel")}
+			className="rounded-3xl border border-primary/10 bg-secondary-foreground/5 p-2.5"
+		>
+			<ol className="flex flex-col gap-1.5 sm:flex-row sm:items-stretch">
+				{EXPRESSION_STEPS.map((item, index) => {
+					const isCurrent = item.id === step;
+					const isDone = item.id < step;
 
-				return (
-					<li key={item.id}>
-						<button
-							type="button"
-							onClick={() => onSelect(item.id)}
-							disabled={item.id >= step}
-							aria-current={isCurrent ? "step" : undefined}
-							className={cn(
-								"inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors",
-								isCurrent
-									? "border-[#0D4D4D] bg-[#0D4D4D] text-white"
-									: isDone
-										? "border-[#0D4D4D]/20 bg-[#D4E8EA] text-[#0D4D4D] hover:border-[#0D4D4D]/40"
-										: "cursor-default border-[#0D4D4D]/10 bg-[#D4E8EA]/50 text-[#0D4D4D]/40",
-							)}
-						>
-							<span
+					return (
+						<li key={item.id} className="flex flex-1 items-center gap-2">
+							<button
+								type="button"
+								onClick={() => onSelect(item.id)}
+								disabled={item.id >= step}
+								aria-current={isCurrent ? "step" : undefined}
 								className={cn(
-									"flex h-5 w-5 items-center justify-center rounded-full text-[10px]",
+									"group flex w-full items-center gap-2.5 rounded-2xl px-2.5 py-2 text-left transition-all",
 									isCurrent
-										? "bg-white text-[#0D4D4D]"
+										? "bg-primary text-base-yellow shadow-sm shadow-primary/20"
 										: isDone
-											? "bg-[#0D4D4D] text-white"
-											: "bg-[#0D4D4D]/10 text-[#0D4D4D]/50",
+											? "bg-secondary-foreground/15 text-primary hover:bg-secondary-foreground/25"
+											: "cursor-default text-primary/35",
 								)}
 							>
-								{isDone ? (
-									<IconCheck className="h-3 w-3" />
-								) : (
-									item.id
-								)}
-							</span>
-							<span className="hidden sm:inline">
-								{t(item.labelKey)}
-							</span>
-						</button>
-					</li>
-				);
-			})}
-		</ol>
+								<span
+									className={cn(
+										"flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border text-[11px] font-bold",
+										isCurrent
+											? "border-transparent bg-base-yellow text-primary"
+											: isDone
+												? "border-transparent bg-primary text-base-yellow"
+												: "border-dashed border-primary/25 bg-secondary-foreground/5 text-primary/40",
+									)}
+								>
+									{isDone ? (
+										<IconCheck className="h-3.5 w-3.5" />
+									) : (
+										item.id
+									)}
+								</span>
+								<span className="flex min-w-0 flex-col">
+									<span className="text-[10px] font-semibold uppercase tracking-[0.14em] opacity-60">
+										{String(index + 1).padStart(2, "0")}
+									</span>
+									<span className="truncate text-xs font-semibold sm:text-[13px]">
+										{t(item.labelKey)}
+									</span>
+								</span>
+							</button>
+							{index < EXPRESSION_STEPS.length - 1 && (
+								<span
+									aria-hidden
+									className={cn(
+										"hidden h-px w-4 shrink-0 sm:block",
+										item.id < step
+											? "bg-primary/30"
+											: "bg-primary/10",
+									)}
+								/>
+							)}
+						</li>
+					);
+				})}
+			</ol>
+		</nav>
 	);
 }

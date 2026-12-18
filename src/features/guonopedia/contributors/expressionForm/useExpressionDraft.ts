@@ -4,22 +4,28 @@ import { useMemo, useRef, useState } from "react";
 import {
 	CORE_STEP,
 	EMPTY_EXAMPLE,
+	EMPTY_EXAMPLE_TRANSLATION,
 	EMPTY_EXPRESSION_FORM,
 	EMPTY_TRANSLATION,
 	EMPTY_WORD,
+	EMPTY_WORD_TRANSLATION,
 	REVIEW_STEP,
 	TRANSLATIONS_STEP,
 	WORDS_STEP,
 	type ExampleDraft,
+	type ExampleTranslationDraft,
 	type ExpressionFormState,
 	type ExpressionStep,
+	type RelationDraft,
 	type TranslationDraft,
 	type WordDraft,
+	type WordTranslationDraft,
 } from "./types";
 import {
 	getCoreErrors,
 	getExampleErrors,
 	getReadinessIssues,
+	getRelationErrors,
 	getTranslationErrors,
 	getWordErrors,
 } from "./validation";
@@ -68,6 +74,10 @@ export function useExpressionDraft({
 		[form.examples],
 	);
 	const wordErrors = useMemo(() => getWordErrors(form.words), [form.words]);
+	const relationErrors = useMemo(
+		() => getRelationErrors(form.relations),
+		[form.relations],
+	);
 	const readinessIssues = useMemo(() => getReadinessIssues(form), [form]);
 
 	const coreStepValid = Object.keys(coreErrors).length === 0;
@@ -75,7 +85,8 @@ export function useExpressionDraft({
 		Object.keys(translationErrors).length === 0;
 	const wordsStepValid =
 		Object.keys(exampleErrors).length === 0 &&
-		Object.keys(wordErrors).length === 0;
+		Object.keys(wordErrors).length === 0 &&
+		Object.keys(relationErrors).length === 0;
 
 	const isFormValid =
 		coreStepValid && translationsStepValid && wordsStepValid;
@@ -155,10 +166,10 @@ export function useExpressionDraft({
 		);
 	};
 
-	const addTranslation = () => {
+	const addTranslation = (language = "") => {
 		update("translations", [
 			...form.translations,
-			{ ...EMPTY_TRANSLATION, language: "" },
+			{ ...EMPTY_TRANSLATION, language },
 		]);
 	};
 
@@ -221,6 +232,111 @@ export function useExpressionDraft({
 		);
 	};
 
+	const toggleTheme = (themeId: string) => {
+		update(
+			"themeIds",
+			form.themeIds.includes(themeId)
+				? form.themeIds.filter((id) => id !== themeId)
+				: [...form.themeIds, themeId],
+		);
+	};
+
+	const addRelation = (relation: RelationDraft) => {
+		update("relations", [...form.relations, relation]);
+	};
+
+	const updateRelation = (index: number, patch: Partial<RelationDraft>) => {
+		update(
+			"relations",
+			form.relations.map((entry, currentIndex) =>
+				currentIndex === index ? { ...entry, ...patch } : entry,
+			),
+		);
+	};
+
+	const removeRelation = (index: number) => {
+		update(
+			"relations",
+			form.relations.filter((_, currentIndex) => currentIndex !== index),
+		);
+	};
+
+	const addWordTranslation = (wordIndex: number) => {
+		const word = form.words[wordIndex];
+		if (!word) return;
+		updateWord(wordIndex, {
+			translations: [
+				...word.translations,
+				{ ...EMPTY_WORD_TRANSLATION },
+			],
+		});
+	};
+
+	const updateWordTranslation = (
+		wordIndex: number,
+		translationIndex: number,
+		patch: Partial<WordTranslationDraft>,
+	) => {
+		const word = form.words[wordIndex];
+		if (!word) return;
+		updateWord(wordIndex, {
+			translations: word.translations.map((entry, index) =>
+				index === translationIndex ? { ...entry, ...patch } : entry,
+			),
+		});
+	};
+
+	const removeWordTranslation = (
+		wordIndex: number,
+		translationIndex: number,
+	) => {
+		const word = form.words[wordIndex];
+		if (!word) return;
+		updateWord(wordIndex, {
+			translations: word.translations.filter(
+				(_, index) => index !== translationIndex,
+			),
+		});
+	};
+
+	const addExampleTranslation = (exampleIndex: number) => {
+		const example = form.examples[exampleIndex];
+		if (!example) return;
+		updateExample(exampleIndex, {
+			translations: [
+				...example.translations,
+				{ ...EMPTY_EXAMPLE_TRANSLATION },
+			],
+		});
+	};
+
+	const updateExampleTranslation = (
+		exampleIndex: number,
+		translationIndex: number,
+		patch: Partial<ExampleTranslationDraft>,
+	) => {
+		const example = form.examples[exampleIndex];
+		if (!example) return;
+		updateExample(exampleIndex, {
+			translations: example.translations.map((entry, index) =>
+				index === translationIndex ? { ...entry, ...patch } : entry,
+			),
+		});
+	};
+
+	const removeExampleTranslation = (
+		exampleIndex: number,
+		translationIndex: number,
+	) => {
+		const example = form.examples[exampleIndex];
+		if (!example) return;
+		updateExample(exampleIndex, {
+			translations: example.translations.filter(
+				(_, index) => index !== translationIndex,
+			),
+		});
+	};
+
 	/** Jump to the first step that blocks saving and reveal its errors. */
 	const focusFirstInvalidStep = () => {
 		setAttempted({
@@ -256,6 +372,7 @@ export function useExpressionDraft({
 		translationErrors,
 		exampleErrors,
 		wordErrors,
+		relationErrors,
 		readinessIssues,
 		coreStepValid,
 		translationsStepValid,
@@ -274,6 +391,16 @@ export function useExpressionDraft({
 		addWord,
 		updateWord,
 		removeWord,
+		toggleTheme,
+		addRelation,
+		updateRelation,
+		removeRelation,
+		addWordTranslation,
+		updateWordTranslation,
+		removeWordTranslation,
+		addExampleTranslation,
+		updateExampleTranslation,
+		removeExampleTranslation,
 		focusFirstInvalidStep,
 	};
 }
