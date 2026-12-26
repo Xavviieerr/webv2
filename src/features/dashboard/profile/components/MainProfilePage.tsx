@@ -45,7 +45,7 @@ export const MainProfilePage = ({
 					{content === "profile" ? t("myProfile") : t("settings")}
 				</DialogTitle>
 				{content === "profile" ? (
-					<ProfileSection user={user} />
+					<ProfileSection user={user} identityReadOnly />
 				) : (
 					<SettingsPage />
 				)}

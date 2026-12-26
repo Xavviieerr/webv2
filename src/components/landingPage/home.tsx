@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import { ComingSoonLabel } from "@/components/coming-soon/ComingSoonLabel";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -331,7 +332,7 @@ const SupportSection = () => {
 };
 
 const WorkWithPurposeSection = () => {
-  const router = useRouter();
+  const { t } = useTranslation("common");
   return (
     <section className="py-8 sm:py-12 lg:py-20 px-4 sm:px-6 lg:px-16 relative overflow-hidden min-h-0">
       {/* Decorative rec - scale with container; hidden on small screens */}
@@ -388,13 +389,12 @@ const WorkWithPurposeSection = () => {
               while making a meaningful impact.
             </p>
             <div className="pt-1 sm:pt-2 flex flex-wrap items-center gap-2">
-              <Button
-                onClick={() => router.push("/careers")}
-                className="w-full sm:w-auto min-w-0 inline-flex cursor-pointer h-11 sm:h-12 lg:h-14 max-w-full lg:max-w-[237px] items-center justify-center gap-2 rounded-lg bg-primary px-4 sm:px-6 lg:px-8 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-2 focus-visible:ring-offset-2"
-              >
-                Share Your Knowledge
-                <ArrowRight className="ml-1 h-4 w-4 sm:h-5 sm:w-5 shrink-0" />
-              </Button>
+              <ComingSoonLabel
+                actionLabel={t("shareYourKnowledge")}
+                actionClassName="normal-case tracking-normal"
+                teaser={t("contributorProgramDescription")}
+                className="w-full sm:w-auto min-w-0 h-11 sm:h-12 lg:h-14 max-w-full rounded-lg border-transparent bg-primary px-4 sm:px-6 lg:px-8 text-sm font-medium normal-case tracking-normal text-primary-foreground opacity-80 focus-visible:ring-primary-2"
+              />
             </div>
           </div>
         </div>

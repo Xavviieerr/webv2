@@ -15,9 +15,14 @@ import type { User } from "@/types";
 interface UseUnifiedProfileUpdateParams {
   user: User;
   onSuccess: () => void;
+  identityReadOnly?: boolean;
 }
 
-export function useUnifiedProfileUpdate({ user, onSuccess }: UseUnifiedProfileUpdateParams) {
+export function useUnifiedProfileUpdate({
+  user,
+  onSuccess,
+  identityReadOnly = false,
+}: UseUnifiedProfileUpdateParams) {
   const [firstName, setFirstName] = useState(user.firstName ?? "");
   const [lastName, setLastName] = useState(user.lastName ?? "");
   const [username, setUsername] = useState(user.username ?? "");
@@ -76,8 +81,12 @@ export function useUnifiedProfileUpdate({ user, onSuccess }: UseUnifiedProfileUp
       e.preventDefault();
       setErrors({});
 
-      const profileResult = profileUpdateSchema.safeParse({ firstName, lastName });
-      const usernameResult = usernameUpdateSchema.safeParse({ username });
+      const profileResult = identityReadOnly
+        ? null
+        : profileUpdateSchema.safeParse({ firstName, lastName });
+      const usernameResult = identityReadOnly
+        ? null
+        : usernameUpdateSchema.safeParse({ username });
 
       const provinceName = provinceId
         ? (provinces.find((p) => (p.id ?? p.name) === provinceId)?.name ?? undefined)
@@ -95,13 +104,13 @@ export function useUnifiedProfileUpdate({ user, onSuccess }: UseUnifiedProfileUp
       const personalResult = personalDetailsSchema.safeParse(personalValues);
 
       const fieldErrors: Record<string, string> = {};
-      if (!profileResult.success) {
+      if (profileResult && !profileResult.success) {
         for (const issue of profileResult.error.issues) {
           const field = issue.path[0] as string;
           if (field) fieldErrors[field] = issue.message;
         }
       }
-      if (!usernameResult.success) {
+      if (usernameResult && !usernameResult.success) {
         for (const issue of usernameResult.error.issues) {
           const field = issue.path[0] as string;
           if (field) fieldErrors[field] = issue.message;
@@ -124,7 +133,7 @@ export function useUnifiedProfileUpdate({ user, onSuccess }: UseUnifiedProfileUp
           profilePictureUrl: reduxUser?.profilePictureUrl || undefined,
         }).unwrap();
 
-        if (username !== (user.username ?? "")) {
+        if (!identityReadOnly && username !== (user.username ?? "")) {
           await updateUserName({ username }).unwrap();
         }
 
@@ -143,7 +152,8 @@ export function useUnifiedProfileUpdate({ user, onSuccess }: UseUnifiedProfileUp
     },
     [
       firstName, lastName, username, gender, dob, provinceId, townId,
-      provinces, towns, updateProfile, updateUserName, onSuccess, reduxUser, user.username,
+      provinces, towns, updateProfile, updateUserName, onSuccess, reduxUser,
+      user.username, identityReadOnly,
     ],
   );
 
@@ -156,6 +166,8 @@ export function useUnifiedProfileUpdate({ user, onSuccess }: UseUnifiedProfileUp
     setUsername,
     gender,
     setGender,
+    dob,
+    setDob,
     provinceId,
     setProvinceId,
     townId,

@@ -5,12 +5,10 @@ import Link from "next/link";
 import { useTranslation } from "react-i18next";
 
 import { cn } from "@/lib/utils";
+import { ComingSoonLabel } from "@/components/coming-soon/ComingSoonLabel";
 import { WELCOME_PALETTE } from "../constants/landing-palette";
 import type { WelcomeTheme } from "../constants/landing-theme";
-import {
-  WELCOME_CLASSES_HREF,
-  WELCOME_CONTRIBUTE_HREF,
-} from "../constants/navigation";
+import { WELCOME_CLASSES_HREF } from "../constants/navigation";
 import { WelcomePhone } from "./welcome-phone";
 import { WelcomeTypewriter } from "./welcome-typewriter";
 
@@ -64,16 +62,18 @@ export function WelcomeHero({ theme }: WelcomeHeroProps) {
         >
           {t("welcomeClasses")}
         </Link>
-        <Link
-          href={WELCOME_CONTRIBUTE_HREF}
+        <ComingSoonLabel
+          actionLabel={t("utilityContributorCta")}
+          actionClassName="normal-case tracking-normal"
+          teaser={t("contributorProgramDescription")}
           className={cn(
             BUTTON_BASE,
-            "w-full sm:w-auto",
-            palette.secondaryButton,
+            "w-full cursor-not-allowed border bg-transparent opacity-70 sm:w-auto",
+            palette.hairline,
+            palette.text,
+            palette.focusRing,
           )}
-        >
-          {t("utilityContributorCta")}
-        </Link>
+        />
       </div>
 
       {/* Mobile placement: the mockup sits in the flow instead of being pinned

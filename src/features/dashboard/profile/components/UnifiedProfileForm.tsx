@@ -5,7 +5,11 @@ import { IconLoader2 } from "@tabler/icons-react";
 import { useUnifiedProfileUpdate } from "../hooks/useUnifiedProfileUpdate";
 import type { ProfileEditFormProps } from "../types";
 
-export function UnifiedProfileForm({ user, onCancel }: ProfileEditFormProps) {
+export function UnifiedProfileForm({
+  user,
+  onCancel,
+  identityReadOnly = false,
+}: ProfileEditFormProps) {
   const { t } = useTranslation("common");
 
   const {
@@ -17,6 +21,8 @@ export function UnifiedProfileForm({ user, onCancel }: ProfileEditFormProps) {
     setUsername,
     gender,
     setGender,
+    dob,
+    setDob,
     provinceId,
     setProvinceId,
     townId,
@@ -27,7 +33,7 @@ export function UnifiedProfileForm({ user, onCancel }: ProfileEditFormProps) {
     clearError,
     isLoading,
     handleSubmit,
-  } = useUnifiedProfileUpdate({ user, onSuccess: onCancel });
+  } = useUnifiedProfileUpdate({ user, onSuccess: onCancel, identityReadOnly });
 
   return (
     <div className="flex flex-col">
@@ -38,8 +44,10 @@ export function UnifiedProfileForm({ user, onCancel }: ProfileEditFormProps) {
       </div>
 
       <form onSubmit={handleSubmit} className="flex flex-col">
-        <div className="px-5 sm:px-6 py-3 border-b border-[#0D4D4D]/10">
-          <label htmlFor="firstName" className="text-[#0D4D4D]/50 text-sm font-medium mb-2 block">
+        {!identityReadOnly && (
+          <>
+            <div className="px-5 sm:px-6 py-3 border-b border-[#0D4D4D]/10">
+              <label htmlFor="firstName" className="text-[#0D4D4D]/50 text-sm font-medium mb-2 block">
             {t("firstName")}
           </label>
           <input
@@ -105,7 +113,9 @@ export function UnifiedProfileForm({ user, onCancel }: ProfileEditFormProps) {
               {errors.username}
             </p>
           )}
-        </div>
+            </div>
+          </>
+        )}
 
         <div className="px-5 sm:px-6 py-3 border-b border-[#0D4D4D]/10">
           <label htmlFor="gender" className="text-[#0D4D4D]/50 text-sm font-medium mb-2 block">
@@ -122,6 +132,20 @@ export function UnifiedProfileForm({ user, onCancel }: ProfileEditFormProps) {
             <option value="male">{t("male")}</option>
             <option value="female">{t("female")}</option>
           </select>
+        </div>
+
+        <div className="px-5 sm:px-6 py-3 border-b border-[#0D4D4D]/10">
+          <label htmlFor="dob" className="text-[#0D4D4D]/50 text-sm font-medium mb-2 block">
+            {t("dateOfBirth")}
+          </label>
+          <input
+            id="dob"
+            type="date"
+            value={dob ? dob.slice(0, 10) : ""}
+            onChange={(e) => setDob(e.target.value)}
+            disabled={isLoading}
+            className="w-full h-11 rounded-lg border border-[#0D4D4D]/15 bg-[#D4E8EA]/30 px-3.5 py-2 text-sm text-[#0D4D4D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0E808D] focus-visible:border-[#0E808D] transition-colors"
+          />
         </div>
 
         <div className="px-5 sm:px-6 py-3 border-b border-[#0D4D4D]/10">

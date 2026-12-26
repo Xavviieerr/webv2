@@ -5,6 +5,7 @@ export type ProfileEditMode = null | "edit";
 export interface ProfileSectionProps {
   user: AppUser | null | undefined;
   showLogout?: boolean;
+  identityReadOnly?: boolean;
 }
 
 export interface ProfileViewProps {
@@ -15,6 +16,7 @@ export interface ProfileViewProps {
 export interface ProfileEditFormProps {
   user: AppUser;
   onCancel: () => void;
+  identityReadOnly?: boolean;
 }
 
 export interface AvatarUploadProps {

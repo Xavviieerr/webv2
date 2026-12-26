@@ -13,11 +13,13 @@ import type { ProfileEditMode } from "../types";
 interface ProfileSectionProps {
 	user: AppUser | null | undefined;
 	showLogout?: boolean;
+	identityReadOnly?: boolean;
 }
 
 export function ProfileSection({
 	user,
 	showLogout = true,
+	identityReadOnly = false,
 }: ProfileSectionProps) {
 	const [editMode, setEditMode] = useState<ProfileEditMode>(null);
 	const router = useRouter();
@@ -38,7 +40,11 @@ export function ProfileSection({
 
 			<div className="w-full bg-[#F2FEFF] rounded-xl border border-[#0D4D4D]/10 shadow-sm animate-in fade-in slide-in-from-bottom-1 duration-200">
 				{editMode === "edit" ? (
-					<UnifiedProfileForm user={user} onCancel={() => setEditMode(null)} />
+					<UnifiedProfileForm
+						user={user}
+						onCancel={() => setEditMode(null)}
+						identityReadOnly={identityReadOnly}
+					/>
 				) : (
 					<ProfileView
 						user={user}

@@ -2,18 +2,15 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import Link from "next/link";
 import { useTranslation } from "react-i18next";
 import { Search, Clock, X } from "lucide-react";
-import { useContributorAccess } from "@/features/guonopedia/contributors";
+import { ComingSoonLabel } from "@/components/coming-soon/ComingSoonLabel";
 import { useSearch } from "@/features/search/hooks/use-search";
 import { useSearchSuggestions } from "@/features/search/hooks/use-search-suggestions";
 import { useSearchHistoryCtx } from "@/features/search/lib/search-history-context";
 import type { MiniFigures, NameRecord } from "@/features/shared/types";
 import { IconChevronRight } from "@tabler/icons-react";
-import { IconArrowRight } from "@tabler/icons-react";
 import { FeaturedContent } from "@/features/dashboard/home";
-import { FEATURED_SECTION_BG } from "@/features/dashboard/home/constants/featured";
 import { guonopediaCategories } from "./constants/categories";
 import { useWordCountTotalQuery } from "@/slice/wordEndpoints";
 import { useNameCountTotalQuery, useFigureCountTotalQuery } from "@/features/search/lib/api/searchApi";
@@ -44,11 +41,6 @@ const EMPTY_RESULTS: SearchStateResults = {
 export function GuonopediaLanding() {
   const router = useRouter();
   const { t } = useTranslation("common");
-  const { hasApplication, applyHref, hubHref } = useContributorAccess();
-
-  const contributorCta = hasApplication
-    ? { href: hubHref, label: t("viewApplicationStatus") }
-    : { href: applyHref, label: t("applyToBeContributor") };
 
   const { data: wordCountData } = useWordCountTotalQuery();
   const { data: nameCountData } = useNameCountTotalQuery();
@@ -348,14 +340,10 @@ export function GuonopediaLanding() {
         <p className="text-gray-600 max-w-xl mb-6">
           {t("contributorProgramDescription")}
         </p>
-        <Link
-          href={contributorCta.href}
-          className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-white text-sm font-medium transition-opacity hover:opacity-90"
-          style={{ backgroundColor: FEATURED_SECTION_BG }}
-        >
-          {contributorCta.label}
-          <IconArrowRight className="w-4 h-4" />
-        </Link>
+        <ComingSoonLabel
+          teaser={t("contributorProgramDescription")}
+          className="rounded-full border-transparent bg-[#02474F] px-6 py-3 text-sm font-medium normal-case tracking-normal text-white opacity-90 focus-visible:ring-white/50"
+        />
       </div>
     </div>
   );

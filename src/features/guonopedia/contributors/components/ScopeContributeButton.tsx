@@ -1,8 +1,7 @@
 "use client";
 
-import Link from "next/link";
 import { useTranslation } from "react-i18next";
-import { IconSparkles } from "@tabler/icons-react";
+import { ComingSoonLabel } from "@/components/coming-soon/ComingSoonLabel";
 import { cn } from "@/lib/utils";
 import {
 	getScopeDefinition,
@@ -17,10 +16,8 @@ interface ScopeContributeButtonProps {
 }
 
 /**
- * Entry point shown on Guọnọpedia reader pages. It always points at the
- * scope's contributor page, which owns the apply/status/workspace states.
- * Unknown or non-contribution scopes render nothing so pages that are not
- * open for contributions never show a dead CTA.
+ * Entry point shown on Guọnọpedia reader pages. Contributions are paused for
+ * now, so the control is informational and does not link to a workspace.
  */
 export function ScopeContributeButton({
 	scope,
@@ -34,15 +31,14 @@ export function ScopeContributeButton({
 	if (!isScopeContributionAvailable(definition)) return null;
 
 	return (
-		<Link
-			href={`/guonopedia/contribute/${scope}`}
+		<ComingSoonLabel
+			actionLabel={t("contributeToScope", { scope: t(definition.labelKey) })}
+			actionClassName="normal-case tracking-normal"
+			teaser={t("scopeComingSoonDescription")}
 			className={cn(
-				"inline-flex w-fit items-center gap-2 rounded-full bg-[#0D4D4D] px-5 py-2.5 text-sm font-semibold text-white transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D4D4D]/40",
+				"rounded-full border-transparent bg-[#0D4D4D] px-5 py-2.5 text-sm font-semibold normal-case tracking-normal text-white opacity-80 focus-visible:ring-[#0D4D4D]/40",
 				className,
 			)}
-		>
-			<IconSparkles className="h-4 w-4" />
-			{t("contributeToScope", { scope: t(definition.labelKey) })}
-		</Link>
+		/>
 	);
 }
