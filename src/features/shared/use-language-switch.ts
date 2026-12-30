@@ -3,21 +3,9 @@
 import { useCallback, useEffect } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import i18n from "@/lib/i18n";
+import { getLocalizedPath } from "@/lib/localized-routes";
 import { setLanguage, type Language } from "@/slice/changeLangSlice";
 import { useAppDispatch, useAppSelector } from "@/types/hooks";
-
-/**
- * Pages that exist in both languages. Switching language on one of these
- * navigates to its counterpart instead of reloading the current URL.
- */
-const LOCALISED_ROUTES: Record<string, Partial<Record<Language, string>>> = {
-  "/home": { en: "/home", urhobo: "/uwevwi" },
-  "/uwevwi": { en: "/home", urhobo: "/uwevwi" },
-  "/about": { en: "/about", urhobo: "/kpahe" },
-  "/kpahe": { en: "/about", urhobo: "/kpahe" },
-  "/donate": { en: "/donate", urhobo: "/siobonu" },
-  "/siobonu": { en: "/donate", urhobo: "/siobonu" },
-};
 
 /**
  * Single source of truth for switching the interface language. Every control
@@ -33,6 +21,9 @@ export function useLanguageSwitch() {
   // Keep i18next aligned with the stored preference, including on first mount
   // and on any external change to the redux language.
   useEffect(() => {
+    if (typeof document !== "undefined") {
+      document.documentElement.lang = language === "urhobo" ? "urh" : "en";
+    }
     if (typeof i18n.changeLanguage === "function") {
       void i18n.changeLanguage(language);
     }
@@ -47,7 +38,7 @@ export function useLanguageSwitch() {
         void i18n.changeLanguage(next);
       }
 
-      const mapped = LOCALISED_ROUTES[pathname]?.[next];
+      const mapped = getLocalizedPath(pathname, next);
       if (mapped && mapped !== pathname) {
         window.setTimeout(() => router.push(mapped), 100);
       }

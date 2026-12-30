@@ -7,6 +7,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useAppDispatch, useAppSelector } from "@/types/hooks";
 import { RootState } from "@/store/store";
 import { languageStore, setLanguage } from "@/slice/changeLangSlice";
+import { getLanguageForLocalizedPath, getLocalizedPath } from "@/lib/localized-routes";
 import i18n from "@/lib/i18n";
 import Logo from "../ui/Logo";
 import Image from "next/image";
@@ -14,6 +15,8 @@ import Image from "next/image";
 // Navigation links will be generated dynamically based on language
 const getNavLinks = (language: "en" | "urhobo") => [
   { label: "home", href: language === "en" ? "/home" : "/uwevwi" },
+  { label: "guonopedia", href: "/guonopedia" },
+  { label: "personalClasses", href: "/classes" },
   { label: "about", href: language === "en" ? "/about" : "/kpahe" },
   { label: "donate", href: language === "en" ? "/donate" : "/siobonu" },
 ];
@@ -101,7 +104,10 @@ const Footer = () => {
   const mobileDropdownRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const lang = languageStore.getLang();
+    const lang = getLanguageForLocalizedPath(pathname) ?? languageStore.getLang();
+    if (typeof document !== "undefined") {
+      document.documentElement.lang = lang === "urhobo" ? "urh" : "en";
+    }
     if (typeof i18n.changeLanguage === "function") {
       i18n.changeLanguage(lang);
     }
@@ -142,19 +148,10 @@ const Footer = () => {
     setIsDropdownOpen(false);
     setIsMobileDropdownOpen(false);
 
-    // Redirect to language-specific route if on a language-aware page
-    const routeMap: Record<string, { en: string; urhobo: string }> = {
-      "/home": { en: "/home", urhobo: "/uwevwi" },
-      "/uwevwi": { en: "/home", urhobo: "/uwevwi" },
-      "/about": { en: "/about", urhobo: "/kpahe" },
-      "/kpahe": { en: "/about", urhobo: "/kpahe" },
-      "/donate": { en: "/donate", urhobo: "/siobonu" },
-      "/siobonu": { en: "/donate", urhobo: "/siobonu" },
-    };
-
-    const currentRoute = routeMap[pathname];
-    if (currentRoute && currentRoute[lang] !== pathname) {
-      router.push(currentRoute[lang]);
+    // Navigate to the language-specific route when the page has a counterpart.
+    const nextPath = getLocalizedPath(pathname, lang);
+    if (nextPath && nextPath !== pathname) {
+      router.push(nextPath);
     }
   };
   const year = new Date().getFullYear();

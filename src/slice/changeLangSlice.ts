@@ -1,6 +1,7 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
+import type { Language } from "@/lib/localized-routes";
 
-export type Language = "en" | "urhobo";
+export type { Language };
 
 interface LanguageState {
   language: Language;
@@ -33,8 +34,10 @@ export const languageStore = {
   } 
 }
 
+// Keep the first client render deterministic so it matches server-rendered
+// markup. The stored preference is applied after mount by useInitTranslation.
 const initialState: LanguageState = {
-  language: languageStore.getLang() || defaultLang, // default language
+  language: "en",
 };
 
 const changeLanguageSlice = createSlice({

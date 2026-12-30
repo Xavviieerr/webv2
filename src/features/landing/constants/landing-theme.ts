@@ -11,10 +11,10 @@ export type WelcomeTheme = "light" | "dark";
 export const WELCOME_THEME_STORAGE_KEY = "guono-welcome-theme";
 
 /**
- * The supplied artwork is built around the deep teal surface, so that is what
- * a first-time visitor sees. Flip this single value to default to cream.
+ * The light treatment matches the app's brand surfaces, so that is what a
+ * first-time visitor sees. Flip this single value to default to dark.
  */
-export const DEFAULT_WELCOME_THEME: WelcomeTheme = "dark";
+export const DEFAULT_WELCOME_THEME: WelcomeTheme = "light";
 
 export const WELCOME_THEME_ORDER: WelcomeTheme[] = ["light", "dark"];
 

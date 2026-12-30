@@ -1,41 +1,13 @@
 import { ReactNode } from "react";
 import "../global.css";
 import { Metadata } from "next";
-import { URLS } from "@/constants/urls";
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
 import { AppSidebar } from "@/features/dashboard/shell/components/AppSidebar";
 import { DashboardHeader } from "@/features/dashboard/shell/components/DashboardHeader";
 
-const {
-  INTERNALS: { base },
-} = URLS;
-
-const title = "Guọnọ - Learn Definitions Fast";
-const description = "Find definitions and knowledge instantly.";
-
 export const metadata: Metadata = {
-  metadataBase: new URL(base),
-  verification: {
-    google: "gAWQdbLeSvXcD471mhHAgJCw7J9lMmFBCCbiLVCIn18",
-  },
-  title: {
-    default: title,
-    template: "%s - Learn Definitions Fast",
-  },
-  description,
-
-  openGraph: {
-    title,
-    description,
-    url: base,
-    siteName: "Guọnọ",
-    type: "website",
-  },
-
-  twitter: {
-    card: "summary_large_image",
-    site: "@guono_dict",
-  },
+  title: "Dashboard",
+  robots: { index: false, follow: false },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

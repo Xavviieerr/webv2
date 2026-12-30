@@ -29,6 +29,9 @@ export function WelcomeHero({ theme }: WelcomeHeroProps) {
 
   return (
     <section className="relative z-10 flex flex-1 flex-col items-center justify-center px-5 pb-8 pt-6 text-center sm:px-8 sm:pb-14">
+      <h1 className="sr-only">
+        Guọnọ — {t("revivingUrhobo")}. {t("connectingPeople")}.
+      </h1>
       <WelcomeTypewriter theme={theme} />
 
       <div className="mt-3 flex flex-col items-center gap-2 sm:mt-4 sm:flex-row sm:items-end sm:gap-5">
@@ -64,14 +67,12 @@ export function WelcomeHero({ theme }: WelcomeHeroProps) {
         </Link>
         <ComingSoonLabel
           actionLabel={t("utilityContributorCta")}
-          actionClassName="normal-case tracking-normal"
           teaser={t("contributorProgramDescription")}
+          revealStatusOnInteraction
           className={cn(
             BUTTON_BASE,
-            "w-full cursor-not-allowed border bg-transparent opacity-70 sm:w-auto",
-            palette.hairline,
-            palette.text,
-            palette.focusRing,
+            "w-full cursor-pointer shadow-sm sm:w-auto",
+            palette.secondaryButton,
           )}
         />
       </div>

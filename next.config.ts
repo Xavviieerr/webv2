@@ -1,4 +1,8 @@
 const nextConfig = {
+  // Always block-render metadata into the initial <head> instead of streaming
+  // it into the body, so crawlers and raw-HTML consumers see titles, canonicals
+  // and social tags in the document head.
+  htmlLimitedBots: /.*/,
   images: {
     domains: [
       "media.api-sports.io",

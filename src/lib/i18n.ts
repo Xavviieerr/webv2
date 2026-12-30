@@ -7,13 +7,10 @@ import HttpBackend from "i18next-http-backend";
 import enCommon from "../../public/locales/en/common.json";
 import urhoboCommon from "../../public/locales/urhobo/common.json";
 
-// Get default language from localStorage if available
-const getDefaultLang = () => {
-  if (typeof window !== "undefined") {
-    return localStorage.getItem("lang") || sessionStorage.getItem("lang") || "urhobo";
-  }
-  return "urhobo";
-};
+// Start every render with the same language on the server and client so the
+// first client render hydrates the server HTML. Stored preferences are applied
+// after mount by useInitTranslation.
+const getDefaultLang = () => "en";
 
 if (!i18n.isInitialized) {
   i18n
@@ -22,7 +19,7 @@ if (!i18n.isInitialized) {
     .use(initReactI18next)
     .init({
       lng: getDefaultLang(),
-      fallbackLng: "urhobo",
+      fallbackLng: "en",
       defaultNS: "common",
       ns: ["common"],
       resources: {

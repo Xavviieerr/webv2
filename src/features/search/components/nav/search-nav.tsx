@@ -14,6 +14,7 @@ import { MainProfilePage } from "@/features/dashboard/profile";
 import { LanguageSwitcher } from "@/features/shared";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import { DesktopProfile } from "./desktop-profile";
+import { useInitTranslation } from "@/hooks";
 
 interface NavbarProps {
 	searchQuery?: string;
@@ -65,6 +66,7 @@ export default function SearchNav({
 	}, [user]);
 
 	const { t } = useTranslation("common");
+	useInitTranslation();
 
 	const closeModal = () => {
 		if (externalCloseModal) {

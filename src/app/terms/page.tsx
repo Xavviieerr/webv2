@@ -240,9 +240,9 @@ const TermsAndConditions = () => {
         <div className="max-w-4xl mx-auto backdrop-blur-sm rounded-xl shadow-2xl overflow-hidden">
           {/* Header */}
           <div className="bg-[#05353A] p-6 sm:p-8 text-white text-center">
-            <h2 className="text-3xl sm:text-4xl font-bold mb-2">
+            <h1 className="text-3xl sm:text-4xl font-bold mb-2">
               {t("Terms and Conditions")}
-            </h2>
+            </h1>
             <p className="text-lg opacity-90">
               {t("Last updated:")}{" "}
               {new Date().toLocaleDateString("en-US", {

@@ -3,7 +3,6 @@ import type { NextRequest } from "next/server";
 import {
   PROTECTED_ROUTES,
   AUTH_ROUTES,
-  ROUTE_MAP,
   REDIRECTS,
 } from "@/features/auth/constants";
 
@@ -59,24 +58,9 @@ export function middleware(request: NextRequest) {
     return NextResponse.redirect(url);
   }
 
-  // Get language from cookie (stored by languageStore)
-  const langCookie = request.cookies.get("lang");
-  const language = (langCookie?.value as "en" | "urhobo") || "urhobo";
-
-  // Check if this is a language-aware route (try both raw and decoded)
-  const currentRoute = ROUTE_MAP[pathname] || ROUTE_MAP[rawPathname];
-
-  if (currentRoute) {
-    const correctRoute = currentRoute[language];
-
-    if (correctRoute && correctRoute !== pathname && correctRoute !== rawPathname) {
-      const url = request.nextUrl.clone();
-      url.pathname = correctRoute;
-      url.search = request.nextUrl.search;
-      return NextResponse.redirect(url);
-    }
-  }
-
+  // Localized URLs are the source of truth for page language. Do not redirect
+  // them from a cookie: crawlers and first-time visitors have no language
+  // cookie, and redirecting English URLs to Urhobo ones hides the English page.
   return NextResponse.next();
 }
 

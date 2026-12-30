@@ -1,3 +1,5 @@
+import { LOCALIZED_ROUTES } from "@/lib/localized-routes";
+
 export const PROTECTED_ROUTES = [
   "/search",
   "/dashboard",
@@ -29,15 +31,7 @@ export const REDIRECTS = {
  * Language-aware route map (English ↔ Urhobo).
  * Used by middleware for language routing.
  */
-export const ROUTE_MAP: Record<string, { en: string; urhobo: string }> = {
-  "/home": { en: "/home", urhobo: "/uwevwi" },
-  "/uwevwi": { en: "/home", urhobo: "/uwevwi" },
-  "/about": { en: "/about", urhobo: "/kpahe" },
-  "/kpahe": { en: "/about", urhobo: "/kpahe" },
-  "/donate": { en: "/donate", urhobo: "/siobonu" },
-  "/siobonu": { en: "/donate", urhobo: "/siobonu" },
-  "/encyclopedia": { en: "/encyclopedia", urhobo: "/oberiare" },
-};
+export const ROUTE_MAP = LOCALIZED_ROUTES;
 
 /**
  * Generates the Next.js middleware matcher from route arrays.

@@ -35,6 +35,10 @@ const AuthGuard: React.FC<AuthGuardProps> = ({ children }) => {
 	const isHomeRoute = HOME_ROUTES.some(
 		(route) => pathname === route || pathname.startsWith(route),
 	);
+	// Only genuinely public routes may render before client auth bootstrap
+	// completes. Protected routes and auth routes keep the existing loader
+	// and redirect behavior.
+	const isPublicRoute = !requiresAuth && !isAuthRoute;
 
 	useEffect(() => {
 		if (typeof window === "undefined") {
@@ -121,7 +125,9 @@ const AuthGuard: React.FC<AuthGuardProps> = ({ children }) => {
 		isPostSignupVerification,
 	]);
 
-	if (bootstrapping) return <Loader />;
+	if (bootstrapping) {
+		return isPublicRoute ? <>{children}</> : <Loader />;
+	}
 	if (isAuthRoute) return <>{children}</>;
 	if (requiresAuth && !isAuthenticated) return <Loader />;
 	if (requiresAuth && isAuthenticated && !user) return <Loader />;

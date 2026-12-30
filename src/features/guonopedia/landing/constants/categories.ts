@@ -23,6 +23,8 @@ export interface GuonopediaCategory {
   countLabel?: string;
 }
 
+const GUONOPEDIA_CARD_ICON_BG = "#0D4D4D";
+
 const sectionHref = (section: GuonopediaSectionKey, href: string) =>
   isGuonopediaSectionEnabled(section) ? href : undefined;
 
@@ -31,7 +33,7 @@ export const guonopediaCategories: GuonopediaCategory[] = [
     titleKey: "urhoboDictionary",
     descriptionKey: "dictionaryDescription",
     icon: IconBook,
-    iconBg: "#59431B",
+    iconBg: GUONOPEDIA_CARD_ICON_BG,
     href: sectionHref("dictionary", "/dashboard/dictionary"),
     isReady: isGuonopediaSectionEnabled("dictionary"),
     countLabel: "entries",
@@ -40,7 +42,7 @@ export const guonopediaCategories: GuonopediaCategory[] = [
     titleKey: "names",
     descriptionKey: "namesDescription",
     icon: IconUser,
-    iconBg: "#FF9448",
+    iconBg: GUONOPEDIA_CARD_ICON_BG,
     href: sectionHref("names", "/dashboard/names"),
     isReady: isGuonopediaSectionEnabled("names"),
     countLabel: "names",
@@ -49,7 +51,7 @@ export const guonopediaCategories: GuonopediaCategory[] = [
     titleKey: "notableFigures",
     descriptionKey: "notableUrhoboLeaders",
     icon: IconStar,
-    iconBg: "#0D4D4D",
+    iconBg: GUONOPEDIA_CARD_ICON_BG,
     href: sectionHref("figures", "/dashboard/figures"),
     isReady: isGuonopediaSectionEnabled("figures"),
     countLabel: "figures",
@@ -58,7 +60,7 @@ export const guonopediaCategories: GuonopediaCategory[] = [
     titleKey: "places",
     descriptionKey: "placesDescription",
     icon: IconMapPin,
-    iconBg: "#9748FF",
+    iconBg: GUONOPEDIA_CARD_ICON_BG,
     href: sectionHref("places", "/dashboard/places"),
     isReady: isGuonopediaSectionEnabled("places"),
     countLabel: "placesCount",
@@ -67,7 +69,7 @@ export const guonopediaCategories: GuonopediaCategory[] = [
     titleKey: "customAndTradition",
     descriptionKey: "customAndTraditionDescription",
     icon: IconPalette,
-    iconBg: "#E85D75",
+    iconBg: GUONOPEDIA_CARD_ICON_BG,
     href: sectionHref("customs", "/dashboard/customs"),
     isReady: isGuonopediaSectionEnabled("customs"),
   },
@@ -75,7 +77,7 @@ export const guonopediaCategories: GuonopediaCategory[] = [
     titleKey: "folktales",
     descriptionKey: "folktalesDescription",
     icon: IconBook2,
-    iconBg: "#2E7D32",
+    iconBg: GUONOPEDIA_CARD_ICON_BG,
     href: sectionHref("folktales", "/dashboard/folktales"),
     isReady: isGuonopediaSectionEnabled("folktales"),
   },
@@ -83,7 +85,7 @@ export const guonopediaCategories: GuonopediaCategory[] = [
     titleKey: "expressions",
     descriptionKey: "expressionsDescription",
     icon: IconMessage,
-    iconBg: "#1565C0",
+    iconBg: GUONOPEDIA_CARD_ICON_BG,
     href: sectionHref("expressions", "/dashboard/expressions"),
     isReady: isGuonopediaSectionEnabled("expressions"),
   },

@@ -32,19 +32,19 @@ export interface WelcomePalette {
 
 export const WELCOME_PALETTE: Record<WelcomeTheme, WelcomePalette> = {
   light: {
-    page: "bg-[#FBEDCA]",
-    text: "text-[#212529]",
-    muted: "text-[#212529]/65",
-    hairline: "border-[#212529]/15",
+    page: "bg-[#F2FEFF]",
+    text: "text-[#02474F]",
+    muted: "text-[#1A4349]/75",
+    hairline: "border-[#02474F]/15",
     navigationButton:
-      "bg-[#212529] text-[#FBEDCA] hover:bg-[#111315] focus-visible:ring-[#212529]/35",
+      "bg-[#02474F] text-white hover:bg-[#02474F]/90 focus-visible:ring-[#41A3AD]",
     accentButton:
-      "border border-transparent bg-[#212529] text-[#FBEDCA] hover:bg-[#111315] focus-visible:ring-[#212529]/35",
+      "border border-transparent bg-[#02474F] text-white hover:bg-[#02474F]/90 focus-visible:ring-[#41A3AD]",
     secondaryButton:
-      "border border-[#212529]/25 bg-transparent text-[#212529] hover:bg-[#212529]/10 focus-visible:ring-[#212529]/35",
-    logo: "/guono-logo-ink.svg",
-    phoneShadow: "drop-shadow-[0_28px_60px_rgba(33,37,41,0.25)]",
-    focusRing: "focus-visible:ring-[#212529]/40",
+      "border border-[#02474F]/25 bg-transparent text-[#02474F] hover:bg-[#02474F]/10 focus-visible:ring-[#41A3AD]",
+    logo: "/guono-logo.svg",
+    phoneShadow: "drop-shadow-[0_28px_60px_rgba(2,71,79,0.22)]",
+    focusRing: "focus-visible:ring-[#41A3AD]/50",
   },
   dark: {
     page: "bg-[#212529]",

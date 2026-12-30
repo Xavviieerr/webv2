@@ -1,43 +1,10 @@
 import { ReactNode } from "react";
 import "../global.css";
-import { Metadata } from "next";
-import { URLS } from "@/constants/urls";
 import NewSubHeading from "@/components/newlayout/newsubheading";
 import Footer from "@/components/layouts/Footer";
 import { DM_Sans, Plus_Jakarta_Sans } from "next/font/google";
 
 import NewHeader from "@/components/newlayout/newHeader";
-const {
-  INTERNALS: { base },
-} = URLS;
-
-const title = "Guọnọ - Learn Definitions Fast";
-const description = "Find definitions and knowledge instantly.";
-
-export const metadata: Metadata = {
-  metadataBase: new URL(base),
-  verification: {
-    google: "gAWQdbLeSvXcD471mhHAgJCw7J9lMmFBCCbiLVCIn18",
-  },
-  title: {
-    default: title,
-    template: "%s - Learn Definitions Fast",
-  },
-  description,
-
-  openGraph: {
-    title,
-    description,
-    url: base,
-    siteName: "Guọnọ",
-    type: "website",
-  },
-
-  twitter: {
-    card: "summary_large_image",
-    site: "@guono_dict",
-  },
-};
 
 const plusSans = Plus_Jakarta_Sans({
   subsets: ["latin"],

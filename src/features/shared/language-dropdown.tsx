@@ -20,10 +20,10 @@ const TONES: Record<
 > = {
   light: {
     trigger:
-      "text-[#212529] hover:bg-[#212529]/10 focus-visible:ring-[#212529]/35",
-    menu: "border-[#212529]/15 bg-white text-[#212529] shadow-xl",
-    option: "hover:bg-[#212529]/8",
-    selected: "bg-[#212529]/8",
+      "text-[#02474F] hover:bg-[#02474F]/10 focus-visible:ring-[#41A3AD]/50",
+    menu: "border-[#02474F]/15 bg-white text-[#02474F] shadow-xl",
+    option: "hover:bg-[#02474F]/8",
+    selected: "bg-[#02474F]/8",
   },
   dark: {
     trigger:

@@ -23,8 +23,11 @@ export function UtilityBar() {
             className="hidden h-4 w-px shrink-0 bg-white/20 sm:block"
           />
           <ComingSoonLabel
+            actionLabel={t("utilityContributorCta")}
+            actionClassName="normal-case tracking-normal"
             teaser={t("contributorProgramDescription")}
-            className="whitespace-nowrap border-white/20 bg-white/10 px-2.5 py-1 text-[11px] text-white focus-visible:ring-white/50"
+            revealStatusOnInteraction
+            className="whitespace-nowrap border-white/15 bg-white/5 px-3 py-1.5 text-[11px] text-white/70 opacity-80 focus-visible:ring-white/40"
           />
         </div>
 

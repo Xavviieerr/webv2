@@ -12,6 +12,7 @@ export interface WelcomeFooterLink {
 }
 
 export const WELCOME_FOOTER_LINKS: WelcomeFooterLink[] = [
+  { labelKey: "guonopedia", href: "/guonopedia" },
   { labelKey: "termsAndConditions", href: "/terms" },
   { labelKey: "privacyPolicy", href: "/privacy" },
 ];

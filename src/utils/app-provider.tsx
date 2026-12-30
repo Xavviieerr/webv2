@@ -2,11 +2,9 @@
 
 import { Provider } from "react-redux";
 import React, { useRef } from "react";
-import { persistor, store } from "@/store/store";
+import { store } from "@/store/store";
 import "@/slice/endpoints";
-import { PersistGate } from "redux-persist/integration/react";
 import { Store } from "@reduxjs/toolkit";
-import Loader from "@/components/Loader";
 import { Toaster } from "react-hot-toast";
 
 export const ColorModeContext = React.createContext({
@@ -20,10 +18,8 @@ export const Providers = ({ children }: { children: React.ReactNode }) => {
   }
   return (
     <Provider store={storeRef.current}>
-      <PersistGate loading={<Loader />} persistor={persistor}>
-        <Toaster position="top-center" />
-        {children}
-      </PersistGate>
+      <Toaster position="top-center" />
+      {children}
     </Provider>
   );
 };
